@@ -1172,6 +1172,35 @@
    ]
   },
   {
+   "id": "e-archive",
+   "name": "e-Arsip",
+   "menus": [
+    {
+     "id": "archive.record",
+     "name": "Arsip",
+     "description": "Mencari dan membaca arsip sesuai kewenangan; mendaftarkan draf, menetapkan (Posting), dan menambah versi arsip unit sendiri",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "post",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "archive.manage",
+     "name": "Pengelola Arsip",
+     "description": "Arsiparis: melihat metadata semua arsip (bukan isinya bila terbatas) dan mengoreksinya",
+     "actions": [
+      "read",
+      "update"
+     ]
+    }
+   ]
+  },
+  {
    "id": "employee-self-service",
    "name": "Employee Self Service",
    "menus": [
@@ -2371,6 +2400,9 @@
     "pm.archiveClass": [
      "read",
      "export"
+    ],
+    "archive.record": [
+     "read"
     ]
    }
   },
@@ -2746,6 +2778,15 @@
     "pm.archiveClass": [
      "read",
      "export"
+    ],
+    "archive.record": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "post",
+     "export",
+     "upload"
     ]
    }
   },
@@ -3009,6 +3050,9 @@
      "read"
     ],
     "pm.archiveClass": [
+     "read"
+    ],
+    "archive.record": [
      "read"
     ]
    }
