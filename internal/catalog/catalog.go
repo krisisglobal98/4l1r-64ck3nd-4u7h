@@ -130,3 +130,23 @@ func (g Grants) Menus() []string {
 	sort.Strings(ids)
 	return ids
 }
+
+// Order puts the actions of a menu in the catalog's order (unknown actions last, as given).
+func Order(menu string, actions []string) []string {
+	m, ok := menus[menu]
+	if !ok {
+		return actions
+	}
+	out := make([]string, 0, len(actions))
+	for _, a := range m.Actions {
+		if slices.Contains(actions, a) {
+			out = append(out, a)
+		}
+	}
+	for _, a := range actions {
+		if !slices.Contains(out, a) {
+			out = append(out, a)
+		}
+	}
+	return out
+}

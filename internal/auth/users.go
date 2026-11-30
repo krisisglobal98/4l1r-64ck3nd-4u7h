@@ -1,6 +1,7 @@
 package auth
 
 import (
+	"slices"
 	"context"
 	"errors"
 	"fmt"
@@ -33,6 +34,8 @@ type userRow struct {
 	PasswordHash                 *string
 	RoleID, RoleCode, RoleName   string
 	RoleActive                   bool
+	ExtraRoles                   []string // codes of the additional roles (not deleted), by code
+	ExtraActiveIDs               []string // ids of the additional roles that are active (their grants count)
 	Level, Ownership             *string
 	Scope                        Scope
 	IdentityIssuer, ExternalSub  *string
@@ -56,6 +59,20 @@ type userRow struct {
 // mustEnroll: the company requires MFA and the person has not enrolled yet.
 func (u *userRow) mustEnroll() bool { return u.MfaMode == "required" && !u.MfaEnrolled }
 
+// isAdmin: the member holds the Admin role, as the primary role or an additional one.
+func (u *userRow) isAdmin() bool { return u.RoleCode == "admin" || slices.Contains(u.ExtraRoles, "admin") }
+
+// roleCodes are the member's roles, the primary one first.
+func (u *userRow) roleCodes() []string {
+	out := []string{u.RoleCode}
+	for _, c := range u.ExtraRoles {
+		if c != u.RoleCode {
+			out = append(out, c)
+		}
+	}
+	return out
+}
+
 // usable: the membership, the person and the company are all active.
 func (u *userRow) usable() bool { return u.Active && !u.Deleted && u.IdentityActive && u.TenantActive }
 
@@ -68,7 +85,11 @@ const userColumns = `u.id, u.code, u.username, u.name, i.password_hash, r.id, r.
 	u.tenant_id, t.code, t.name, t.is_active AND NOT t.is_deleted, u.identity_id, i.is_active AND NOT i.is_deleted, i.is_platform_admin,
 	i.email, u.kind, u.verified_at,
 	EXISTS (SELECT 1 FROM auth.mfa_factor f WHERE f.identity_id = i.id AND f.confirmed_at IS NOT NULL),
-	coalesce((SELECT p.mfa_mode FROM auth.security_policy p WHERE p.tenant_id = u.tenant_id), 'optional')`
+	coalesce((SELECT p.mfa_mode FROM auth.security_policy p WHERE p.tenant_id = u.tenant_id), 'optional'),
+	coalesce((SELECT array_agg(x.code ORDER BY x.code) FROM auth.membership_role mr JOIN auth.role x ON x.id = mr.role_id
+		WHERE mr.membership_id = u.id AND NOT x.is_deleted), '{}')::text[],
+	coalesce((SELECT array_agg(x.id::text) FROM auth.membership_role mr JOIN auth.role x ON x.id = mr.role_id
+		WHERE mr.membership_id = u.id AND x.is_active AND NOT x.is_deleted), '{}')::text[]`
 
 const userFrom = ` FROM auth.membership u JOIN auth.identity i ON i.id = u.identity_id JOIN auth.tenant t ON t.id = u.tenant_id
 	JOIN auth.role r ON r.id = u.role_id LEFT JOIN auth.identity ub ON ub.id = u.updated_by
@@ -82,7 +103,8 @@ func scanUser(row pgx.Row) (*userRow, error) {
 		&sc.OrgLevel1Code, &sc.OrgLevel2Code, &sc.OrgLevel3Code, &u.IdentityIssuer, &u.ExternalSub, &u.Active, &u.Deleted,
 		&u.FailedLogins, &u.LockedUntil, &u.MustChange, &u.PasswordChangedAt, &u.LastLogin, &u.CreatedAt, &u.UpdatedAt,
 		&u.UpdatedByID, &u.UpdatedByName, &u.Version, &u.Locked, &u.LockMinutes, &u.EmployeeID, &u.EmployeeCode,
-		&u.TenantID, &u.TenantCode, &u.TenantName, &u.TenantActive, &u.IdentityID, &u.IdentityActive, &u.PlatformAdmin, &u.Email, &u.Kind, &u.VerifiedAt, &u.MfaEnrolled, &u.MfaMode)
+		&u.TenantID, &u.TenantCode, &u.TenantName, &u.TenantActive, &u.IdentityID, &u.IdentityActive, &u.PlatformAdmin, &u.Email, &u.Kind, &u.VerifiedAt, &u.MfaEnrolled, &u.MfaMode,
+		&u.ExtraRoles, &u.ExtraActiveIDs)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return nil, errNoUser
 	}
@@ -131,6 +153,8 @@ type ManagedUser struct {
 	Username      string             `json:"username"`
 	Name          string             `json:"name"`
 	Role          string             `json:"role"`
+	// ExtraRoles are the additional roles (codes); the access is the union of every active role.
+	ExtraRoles []string `json:"extraRoles"`
 	Kind          string             `json:"kind"`
 	LevelCode     *string            `json:"levelCode"`
 	OwnershipCode *string            `json:"ownershipCode"`
@@ -168,7 +192,7 @@ func utc(t *time.Time) *time.Time {
 }
 
 func (s *Service) managed(u *userRow, t *tree, shared bool) ManagedUser {
-	m := ManagedUser{ID: u.ID, Code: u.Code, Username: u.Username, Name: u.Name, Role: u.RoleCode, Kind: u.Kind, LevelCode: u.Level, OwnershipCode: u.Ownership,
+	m := ManagedUser{ID: u.ID, Code: u.Code, Username: u.Username, Name: u.Name, Role: u.RoleCode, ExtraRoles: append([]string{}, u.ExtraRoles...), Kind: u.Kind, LevelCode: u.Level, OwnershipCode: u.Ownership,
 		Scope: u.Scope, IdentityID: u.IdentityID, SharedIdentity: shared, IdentityIssuer: u.IdentityIssuer, ExternalSubject: u.ExternalSub,
 		Active: u.Active && u.IdentityActive, MustChangePassword: u.MustChange != nil, Email: u.Email,
 		LastLoginAt: utc(u.LastLogin), CreatedAt: u.CreatedAt.UTC(), UpdatedAt: u.CreatedAt.UTC(), Version: u.Version, VerifiedAt: utc(u.VerifiedAt), MfaEnrolled: u.MfaEnrolled}
@@ -287,6 +311,7 @@ type userInput struct {
 	Active                      bool
 	Password                    *string
 	Email                       *string // sign-in email of a member without an employee (vendor, external)
+	ExtraRoles                  *[]string // nil: not sent (an update keeps the stored ones)
 }
 
 func parseUser(v record.Values, p *record.Problems) userInput {
@@ -305,6 +330,28 @@ func parseUser(v record.Values, p *record.Problems) userInput {
 		p.Add("name", "Nama lengkap minimal 2 karakter.")
 	}
 	in.Role = record.RequiredText(v, "role", "Peran", record.MaxCode, p)
+	if raw, ok := v["extraRoles"]; ok && raw != nil {
+		list, isList := raw.([]any)
+		codes := []string{}
+		if !isList {
+			p.Add("extraRoles", "Peran tambahan harus berupa daftar kode peran.")
+		}
+		for _, x := range list {
+			c, isStr := x.(string)
+			c = strings.TrimSpace(c)
+			if !isStr || c == "" || len(c) > record.MaxCode {
+				p.Add("extraRoles", "Peran tambahan berisi kode yang tidak sah.")
+				break
+			}
+			if c != in.Role && !slices.Contains(codes, c) {
+				codes = append(codes, c)
+			}
+		}
+		if len(codes) > 10 {
+			p.Add("extraRoles", "Paling banyak 10 peran tambahan.")
+		}
+		in.ExtraRoles = &codes
+	}
 	in.Level = record.RequiredText(v, "levelCode", "Level akses", 20, p)
 	in.Ownership = record.OptionalText(v, "ownershipCode", "Kepemilikan", 10, p)
 	for _, f := range fields {
@@ -398,6 +445,43 @@ func (s *Service) SaveUser(ctx context.Context, id string, body record.Values) (
 				return err
 			}
 		}
+		// Additional roles: existing roles of the company; an inactive one only when the member already has it.
+		extras := map[string]string{} // code -> id
+		if in.ExtraRoles != nil && len(*in.ExtraRoles) > 0 && !problems.Has("extraRoles") {
+			rows, err := s.DB.Q(ctx).Query(ctx, `SELECT code, id, is_active FROM auth.role WHERE tenant_id = $1 AND code = ANY($2) AND NOT is_deleted FOR SHARE`, me.TenantID, *in.ExtraRoles)
+			if err != nil {
+				return err
+			}
+			for rows.Next() {
+				var c, rid string
+				var on bool
+				if err := rows.Scan(&c, &rid, &on); err != nil {
+					rows.Close()
+					return err
+				}
+				if on || stored != nil && slices.Contains(stored.ExtraRoles, c) {
+					extras[c] = rid
+				}
+			}
+			rows.Close()
+			for _, c := range *in.ExtraRoles {
+				if _, ok := extras[c]; !ok {
+					problems.Add("extraRoles", fmt.Sprintf("Peran tambahan %q tidak tersedia.", c))
+					break
+				}
+			}
+		}
+		willExtras := []string{}
+		switch {
+		case in.ExtraRoles != nil:
+			willExtras = *in.ExtraRoles
+		case stored != nil:
+			willExtras = slices.DeleteFunc(slices.Clone(stored.ExtraRoles), func(c string) bool { return c == in.Role })
+		}
+		willAdmin := in.Role == "admin" || slices.Contains(willExtras, "admin")
+		if willAdmin && (stored == nil || !stored.isAdmin()) && !me.Access.Full {
+			problems.Add(map[bool]string{true: "role", false: "extraRoles"}[in.Role == "admin"], "Hanya Admin yang dapat memberi peran Admin.")
+		}
 		if in.Username != "" && !problems.Has("username") {
 			var other string
 			err := s.DB.Q(ctx).QueryRow(ctx, `SELECT id FROM auth.membership WHERE tenant_id = $1 AND username = $2 AND NOT is_deleted`, me.TenantID, in.Username).Scan(&other)
@@ -478,7 +562,7 @@ func (s *Service) SaveUser(ctx context.Context, id string, body record.Values) (
 		if stored != nil && stored.ID == me.MemberID && !in.Active {
 			problems.Add("active", "Anda tidak dapat menonaktifkan akun Anda sendiri.")
 		}
-		if stored != nil && stored.RoleCode == "admin" && stored.Active && (in.Role != "admin" || !in.Active) {
+		if stored != nil && stored.isAdmin() && stored.Active && (!willAdmin || !in.Active) {
 			if n, err := s.activeAdmins(ctx, me.TenantID); err != nil {
 				return err
 			} else if n <= 1 {
@@ -556,6 +640,24 @@ func (s *Service) SaveUser(ctx context.Context, id string, body record.Values) (
 				}
 			}
 		}
+		if in.ExtraRoles != nil || stored != nil && slices.Contains(stored.ExtraRoles, in.Role) {
+			// Replace the additional roles (and never keep the primary role among them).
+			if _, err := s.DB.Q(ctx).Exec(ctx, `DELETE FROM auth.membership_role WHERE membership_id = $1`, id); err != nil {
+				return err
+			}
+			for _, c := range willExtras {
+				rid := extras[c]
+				if rid == "" {
+					if err := s.DB.Q(ctx).QueryRow(ctx, `SELECT id FROM auth.role WHERE tenant_id = $1 AND code = $2 AND NOT is_deleted`, me.TenantID, c).Scan(&rid); err != nil {
+						continue
+					}
+				}
+				if _, err := s.DB.Q(ctx).Exec(ctx, `INSERT INTO auth.membership_role (membership_id, role_id, tenant_id, created_by) VALUES ($1, $2, $3, $4)`,
+					id, rid, me.TenantID, me.UserID); err != nil {
+					return err
+				}
+			}
+		}
 		if !shared || stored == nil && !reuse {
 			if err := s.setLink(ctx, identityID, in.IdentityIssuer, in.ExternalSub, me.UserID); err != nil {
 				return err
@@ -609,7 +711,9 @@ func uniqueEmail(err error) error {
 func (s *Service) activeAdmins(ctx context.Context, tenantID string) (int, error) {
 	var n int
 	err := s.DB.Q(ctx).QueryRow(ctx, `SELECT count(*) FROM auth.membership u JOIN auth.role r ON r.id = u.role_id JOIN auth.identity i ON i.id = u.identity_id
-		WHERE u.tenant_id = $1 AND r.code = 'admin' AND u.is_active AND NOT u.is_deleted AND i.is_active`, tenantID).Scan(&n)
+		WHERE u.tenant_id = $1 AND u.is_active AND NOT u.is_deleted AND i.is_active
+		  AND (r.code = 'admin' OR EXISTS (SELECT 1 FROM auth.membership_role mr JOIN auth.role x ON x.id = mr.role_id
+		       WHERE mr.membership_id = u.id AND x.code = 'admin' AND NOT x.is_deleted))`, tenantID).Scan(&n)
 	return n, err
 }
 
@@ -628,7 +732,7 @@ func (s *Service) DeleteUser(ctx context.Context, id string) error {
 		if u.ID == me.MemberID {
 			return apperr.Conflict("SELF", "Anda tidak dapat menghapus akun Anda sendiri.")
 		}
-		if u.RoleCode == "admin" && u.Active {
+		if u.isAdmin() && u.Active {
 			if n, err := s.activeAdmins(ctx, me.TenantID); err != nil {
 				return err
 			} else if n <= 1 {
@@ -753,4 +857,59 @@ func (s *Service) nameOf(ctx context.Context, u *userRow) string {
 		}
 	}
 	return u.Name
+}
+
+// Person is one entry of the company's directory: who can be chosen in other modules (a calendar delegate, …). The id is
+// the person's identity (the sub of their tokens), the one other services store.
+type Person struct {
+	ID           string  `json:"id"`
+	Name         string  `json:"name"`
+	Username     string  `json:"username"`
+	EmployeeCode *string `json:"employeeCode"`
+}
+
+// Directory lists the active members of the caller's company whose name, username or employee code holds q (any
+// case), by name, at most 500. Every signed-in user may read it: it shows nothing an organisation chart does not.
+func (s *Service) Directory(ctx context.Context, q string) ([]Person, error) {
+	a := ActorFrom(ctx)
+	if a == nil || a.user == nil {
+		return nil, unauthorized("SIGNED_OUT", "Sesi tidak ditemukan. Silakan masuk kembali.")
+	}
+	q = strings.TrimSpace(q)
+	if len([]rune(q)) > 60 || !record.Clean(q) {
+		return nil, apperr.BadRequest("Kata kunci terlalu panjang atau berisi karakter yang tidak diizinkan.")
+	}
+	t, _ := s.Org.Tree(ctx, a.user.TenantID, false)
+	rows, err := s.DB.Q(ctx).Query(ctx, `SELECT m.identity_id::text, m.name, m.username, m.employee_id::text, m.employee_code FROM auth.membership m
+		JOIN auth.identity i ON i.id = m.identity_id WHERE m.tenant_id = $1 AND m.is_active AND NOT m.is_deleted AND i.is_active AND NOT i.is_deleted
+		ORDER BY lower(m.name), m.username`, a.user.TenantID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := []Person{}
+	needle := strings.ToLower(q)
+	for rows.Next() {
+		var p Person
+		var emp *string
+		if err := rows.Scan(&p.ID, &p.Name, &p.Username, &emp, &p.EmployeeCode); err != nil {
+			return nil, err
+		}
+		if emp != nil && t != nil {
+			if e, ok := t.empByID[*emp]; ok {
+				p.Name = e.Name
+			}
+		}
+		code := ""
+		if p.EmployeeCode != nil {
+			code = *p.EmployeeCode
+		}
+		if needle != "" && !strings.Contains(strings.ToLower(p.Name+" "+p.Username+" "+code), needle) {
+			continue
+		}
+		if out = append(out, p); len(out) == 500 {
+			break
+		}
+	}
+	return out, rows.Err()
 }

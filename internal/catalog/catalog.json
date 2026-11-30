@@ -294,19 +294,6 @@
      ]
     },
     {
-     "id": "pm.account",
-     "name": "Bagan Akun (COA)",
-     "description": "Akun buku besar untuk jurnal modul Finance: no. akun, tipe, akun induk, mata uang.",
-     "actions": [
-      "read",
-      "create",
-      "update",
-      "delete",
-      "export",
-      "upload"
-     ]
-    },
-    {
      "id": "pm.exchangeRate",
      "name": "Kurs",
      "description": "Kurs mata uang per jenis (pajak, tengah BI, beli/jual bank, internal) dengan tanggal berlaku; riwayat tersimpan.",
@@ -323,6 +310,19 @@
      "id": "pm.companyBankAccount",
      "name": "Rekening Bank Perusahaan",
      "description": "Rekening milik perusahaan per unit, dengan keperluan dan rekening utama yang dicetak di invoice.",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "pm.account",
+     "name": "Bagan Akun (COA)",
+     "description": "Akun buku besar untuk jurnal modul Finance: no. akun, tipe akun, akun induk, dan mata uang.",
      "actions": [
       "read",
       "create",
@@ -581,19 +581,6 @@
      ]
     },
     {
-     "id": "pm.holiday",
-     "name": "Hari Libur",
-     "description": "Libur nasional dan cuti bersama; tidak dihitung sebagai hari cuti.",
-     "actions": [
-      "read",
-      "create",
-      "update",
-      "delete",
-      "export",
-      "upload"
-     ]
-    },
-    {
      "id": "pm.employmentStatus",
      "name": "Status Kepegawaian",
      "description": "Status hubungan kerja karyawan.",
@@ -716,9 +703,152 @@
      ]
     },
     {
+     "id": "pm.holiday",
+     "name": "Hari Libur",
+     "description": "Libur nasional, cuti bersama, dan libur perusahaan untuk seluruh perusahaan; bukan hari kerja.",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "pm.workCalendar",
+     "name": "Kalender Kerja",
+     "description": "Hari dan jam kerja per unit organisasi pada zona waktunya; unit tanpa kalender mengikuti unit induknya.",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "pm.agendaType",
+     "name": "Jenis Agenda",
+     "description": "Jenis acara kalender (rapat, training, town hall, kegiatan HR) dengan warna dan ikonnya.",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "pm.calendarGroup",
+     "name": "Grup Kalender",
+     "description": "Tim lintas departemen atau unit, mis. tim proyek atau panitia; acara grup terlihat oleh anggotanya.",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "pm.calendarSource",
+     "name": "Sumber Kalender",
+     "description": "Modul yang entrinya tampil di Kalender Perusahaan (Meeting Room, nanti Cuti, Proyek, Sales): cukup daftarkan URL feed-nya.",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "pm.retentionSchedule",
+     "name": "Jadwal Retensi",
+     "description": "Jadwal Retensi Arsip (JRA): masa aktif, masa inaktif, dan keterangan akhir (musnah, permanen, dinilai kembali).",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "pm.securityLevel",
+     "name": "Tingkat Kerahasiaan",
+     "description": "Biasa, Terbatas, Rahasia, Sangat Rahasia: apa yang boleh dilakukan pembaca yang berhak, dan watermark salinannya.",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "pm.protectionCategory",
+     "name": "Kategori Perlindungan",
+     "description": "Personalia, Keuangan, Legal: hanya peran pemegangnya yang membuka arsip kategori ini dan menyetujui aksesnya.",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "pm.archiveClass",
+     "name": "Klasifikasi Arsip",
+     "description": "Pohon klasifikasi arsip (fungsi, kegiatan, transaksi) dengan kode klasifikasinya; jadwal retensi, kerahasiaan, dan kategori berlaku ke bawah.",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
      "id": "pm.building",
      "name": "Gedung & Kantor",
-     "description": "Gedung atau kantor perusahaan di sebuah kota, dengan zona waktunya.",
+     "description": "Gedung atau kantor perusahaan di sebuah kota, dengan zona waktunya; tempat ruang rapat berada.",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "pm.roomAmenity",
+     "name": "Fasilitas Ruang",
+     "description": "Proyektor, layar, konferensi video, papan tulis, dan lainnya; dipakai untuk menyaring ruang.",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "pm.meetingRoom",
+     "name": "Ruang Rapat",
+     "description": "Ruang yang bisa dipesan: gedung, lantai, kapasitas, jam buka, fasilitas, dan perlu tidaknya persetujuan.",
      "actions": [
       "read",
       "create",
@@ -783,33 +913,7 @@
     {
      "id": "pm.systemParameter",
      "name": "System Parameter",
-     "description": "Nilai pengaturan sistem per modul, mis. jatuh tempo default invoice Freight Forwarding.",
-     "actions": [
-      "read",
-      "create",
-      "update",
-      "delete",
-      "export",
-      "upload"
-     ]
-    },
-    {
-     "id": "pm.meetingRoom",
-     "name": "Ruang Rapat",
-     "description": "Ruang yang bisa dipesan: kapasitas, lantai, jam buka, fasilitas, dan persetujuan.",
-     "actions": [
-      "read",
-      "create",
-      "update",
-      "delete",
-      "export",
-      "upload"
-     ]
-    },
-    {
-     "id": "pm.roomAmenity",
-     "name": "Fasilitas Ruang",
-     "description": "Proyektor, layar, konferensi video, papan tulis, dan lainnya.",
+     "description": "Nilai pengaturan sistem yang dibaca modul aplikasi, mis. jatuh tempo default invoice Freight Forwarding.",
      "actions": [
       "read",
       "create",
@@ -1025,6 +1129,44 @@
       "approve",
       "reject",
       "upload"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "calendar",
+   "name": "Kalender Perusahaan",
+   "menus": [
+    {
+     "id": "calendar.event",
+     "name": "Kalender",
+     "description": "Acara sendiri dan agenda perusahaan yang sudah terbit",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "upload"
+     ]
+    },
+    {
+     "id": "calendar.agenda",
+     "name": "Pengelola Agenda",
+     "description": "Menerbitkan acara untuk seluruh perusahaan, memakai jenis agenda khusus (mis. agenda HR), dan menyetujui Agenda Perusahaan yang menunggu",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "approve"
+     ]
+    },
+    {
+     "id": "calendar.unit",
+     "name": "Pantau Kalender Unit",
+     "description": "Melihat acara unit dan jadwal sibuk anggota di unit dalam cakupan organisasi akun",
+     "actions": [
+      "read"
      ]
     }
    ]
@@ -1325,6 +1467,14 @@
      "export",
      "upload"
     ],
+    "pm.account": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
     "pm.currency": [
      "read",
      "create",
@@ -1478,14 +1628,6 @@
      "export",
      "upload"
     ],
-    "pm.holiday": [
-     "read",
-     "create",
-     "update",
-     "delete",
-     "export",
-     "upload"
-    ],
     "pm.employmentStatus": [
      "read",
      "create",
@@ -1563,6 +1705,62 @@
      "export",
      "upload"
     ],
+    "pm.holiday": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.workCalendar": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.agendaType": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.calendarGroup": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.building": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.roomAmenity": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.meetingRoom": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
     "pm.paymentTerm": [
      "read",
      "create",
@@ -1588,6 +1786,14 @@
      "upload"
     ],
     "pm.numbering": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.systemParameter": [
      "read",
      "create",
      "update",
@@ -1711,6 +1917,37 @@
      "read",
      "export"
     ],
+    "mr.booking": [
+     "read",
+     "own",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "mr.approval": [
+     "read",
+     "approve",
+     "reject",
+     "upload"
+    ],
+    "calendar.event": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "upload"
+    ],
+    "calendar.agenda": [
+     "read",
+     "create",
+     "update",
+     "delete"
+    ],
+    "calendar.unit": [
+     "read"
+    ],
     "ess.profile": [
      "read",
      "update"
@@ -1774,7 +2011,7 @@
      "export",
      "upload"
     ],
-    "pm.systemParameter": [
+    "pm.retentionSchedule": [
      "read",
      "create",
      "update",
@@ -1782,7 +2019,7 @@
      "export",
      "upload"
     ],
-    "pm.account": [
+    "pm.securityLevel": [
      "read",
      "create",
      "update",
@@ -1790,7 +2027,7 @@
      "export",
      "upload"
     ],
-    "pm.building": [
+    "pm.protectionCategory": [
      "read",
      "create",
      "update",
@@ -1798,35 +2035,12 @@
      "export",
      "upload"
     ],
-    "pm.meetingRoom": [
+    "pm.archiveClass": [
      "read",
      "create",
      "update",
      "delete",
      "export",
-     "upload"
-    ],
-    "pm.roomAmenity": [
-     "read",
-     "create",
-     "update",
-     "delete",
-     "export",
-     "upload"
-    ],
-    "mr.booking": [
-     "read",
-     "own",
-     "create",
-     "update",
-     "delete",
-     "export",
-     "upload"
-    ],
-    "mr.approval": [
-     "read",
-     "approve",
-     "reject",
      "upload"
     ]
    }
@@ -2122,6 +2336,41 @@
      "create",
      "update",
      "delete"
+    ],
+    "pm.workCalendar": [
+     "read",
+     "export"
+    ],
+    "pm.agendaType": [
+     "read",
+     "export"
+    ],
+    "calendar.event": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "upload"
+    ],
+    "pm.calendarGroup": [
+     "read",
+     "export"
+    ],
+    "pm.retentionSchedule": [
+     "read",
+     "export"
+    ],
+    "pm.securityLevel": [
+     "read",
+     "export"
+    ],
+    "pm.protectionCategory": [
+     "read",
+     "export"
+    ],
+    "pm.archiveClass": [
+     "read",
+     "export"
     ]
    }
   },
@@ -2456,6 +2705,47 @@
      "read",
      "approve",
      "reject"
+    ],
+    "pm.workCalendar": [
+     "read",
+     "export"
+    ],
+    "pm.agendaType": [
+     "read",
+     "export"
+    ],
+    "calendar.event": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "upload"
+    ],
+    "calendar.agenda": [
+     "read",
+     "create",
+     "update",
+     "delete"
+    ],
+    "pm.calendarGroup": [
+     "read",
+     "export"
+    ],
+    "pm.retentionSchedule": [
+     "read",
+     "export"
+    ],
+    "pm.securityLevel": [
+     "read",
+     "export"
+    ],
+    "pm.protectionCategory": [
+     "read",
+     "export"
+    ],
+    "pm.archiveClass": [
+     "read",
+     "export"
     ]
    }
   },
@@ -2692,6 +2982,34 @@
      "create",
      "update",
      "delete"
+    ],
+    "pm.workCalendar": [
+     "read"
+    ],
+    "pm.agendaType": [
+     "read"
+    ],
+    "calendar.event": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "upload"
+    ],
+    "pm.calendarGroup": [
+     "read"
+    ],
+    "pm.retentionSchedule": [
+     "read"
+    ],
+    "pm.securityLevel": [
+     "read"
+    ],
+    "pm.protectionCategory": [
+     "read"
+    ],
+    "pm.archiveClass": [
+     "read"
     ]
    }
   }

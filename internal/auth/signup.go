@@ -1,6 +1,7 @@
 package auth
 
 import (
+	"slices"
 	"context"
 	"crypto/rand"
 	"crypto/subtle"
@@ -486,10 +487,10 @@ func (s *Service) SetMemberAccess(ctx context.Context, id string, body record.Va
 		}
 		var detail []string
 		if role != nil && *role != u.RoleCode {
-			if *role == "admin" && (me.Role != "admin" || me.MemberID == "") {
+			if *role == "admin" && (!me.Access.Full || me.MemberID == "") {
 				return apperr.Validation([]apperr.Problem{{Field: "role", Message: "Hanya Admin yang dapat menjadikan anggota lain Admin."}})
 			}
-			if u.RoleCode == "admin" && u.Active {
+			if u.isAdmin() && u.Active && !slices.Contains(u.ExtraRoles, "admin") {
 				if n, err := s.activeAdmins(ctx, me.TenantID); err != nil {
 					return err
 				} else if n <= 1 {
@@ -506,7 +507,7 @@ func (s *Service) SetMemberAccess(ctx context.Context, id string, body record.Va
 			detail = append(detail, "peran "+*role)
 		}
 		if setActive && active != u.Active {
-			if !active && (u.ID == me.MemberID || u.RoleCode == "admin") {
+			if !active && (u.ID == me.MemberID || u.isAdmin()) {
 				if u.ID == me.MemberID {
 					return apperr.Validation([]apperr.Problem{{Field: "active", Message: "Anda tidak dapat menonaktifkan akun Anda sendiri."}})
 				}

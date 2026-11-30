@@ -123,6 +123,7 @@ func (s *Service) identityPolicy(ctx context.Context, identityID string) (Policy
 // of their operational unit. Not limited: the built-in Admin, and accounts scoped above unit level.
 type Access struct {
 	Role        string         `json:"role"`
+	Roles       []string       `json:"roles"` // every role of the member, the primary one first
 	Modules     []string       `json:"modules"`
 	Grants      catalog.Grants `json:"grants"`
 	Unit        *string        `json:"unit"`
@@ -136,12 +137,17 @@ func (a Access) May(menu, action string) bool {
 }
 
 func (s *Service) access(ctx context.Context, u *userRow) (Access, error) {
-	if u.RoleCode == "admin" {
-		return Access{Role: "admin", Modules: catalog.ModuleIDs(), Grants: catalog.Full(), Full: true}, nil
+	if u.isAdmin() {
+		return Access{Role: "admin", Roles: u.roleCodes(), Modules: catalog.ModuleIDs(), Grants: catalog.Full(), Full: true}, nil
 	}
+	// The union of the grants of every active role (primary and additional), each action once, in catalog order.
 	granted := catalog.Grants{}
+	ids := slices.Clone(u.ExtraActiveIDs)
 	if u.RoleActive {
-		rows, err := s.DB.Q(ctx).Query(ctx, `SELECT menu, actions FROM auth.role_grant WHERE role_id = $1`, u.RoleID)
+		ids = append(ids, u.RoleID)
+	}
+	if len(ids) > 0 {
+		rows, err := s.DB.Q(ctx).Query(ctx, `SELECT menu, actions FROM auth.role_grant WHERE role_id = ANY($1::uuid[])`, ids)
 		if err != nil {
 			return Access{}, err
 		}
@@ -152,9 +158,16 @@ func (s *Service) access(ctx context.Context, u *userRow) (Access, error) {
 				rows.Close()
 				return Access{}, err
 			}
-			granted[menu] = actions
+			for _, a := range actions {
+				if !slices.Contains(granted[menu], a) {
+					granted[menu] = append(granted[menu], a)
+				}
+			}
 		}
 		rows.Close()
+		for menu, acts := range granted {
+			granted[menu] = catalog.Order(menu, acts)
+		}
 	}
 	var unit *string
 	var all = true
@@ -172,7 +185,7 @@ func (s *Service) access(ctx context.Context, u *userRow) (Access, error) {
 			}
 		}
 	}
-	out := Access{Role: u.RoleCode, Modules: []string{}, Grants: catalog.Grants{}, Unit: unit}
+	out := Access{Role: u.RoleCode, Roles: u.roleCodes(), Modules: []string{}, Grants: catalog.Grants{}, Unit: unit}
 	if !all {
 		out.UnitModules = unitModules
 	}

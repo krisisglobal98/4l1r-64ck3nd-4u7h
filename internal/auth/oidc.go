@@ -607,6 +607,9 @@ func (s *Service) userTokens(ctx context.Context, c *OAuthClient, u *userRow, si
 	claims := token.Claims{ID: jti[:16], Issuer: s.Cfg.Issuer, Audience: token.Audience, Subject: u.IdentityID, SessionID: sid, MemberID: u.ID,
 		TenantID: u.TenantID, IssuedAt: now.Unix(), Expires: exp.Unix(), Username: u.Username, Name: u.Name, Role: u.RoleCode, ClientID: c.ID,
 		Scope: strings.Join(scope, " ")}
+	if rs := u.roleCodes(); len(rs) > 1 {
+		claims.Roles = rs
+	}
 	if slices.Contains(scope, "dod.access") {
 		acc, err := s.access(ctx, u)
 		if err != nil {

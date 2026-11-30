@@ -491,7 +491,14 @@ func (s *Service) issue(ctx context.Context, u *userRow, sid string, now time.Ti
 	exp := now.Add(s.Cfg.AccessTTL)
 	jti, _ := newSecret()
 	c := token.Claims{ID: jti[:16], Issuer: s.Cfg.Issuer, Audience: token.Audience, Subject: u.IdentityID, SessionID: sid, MemberID: u.ID, TenantID: u.TenantID,
-		IssuedAt: now.Unix(), Expires: exp.Unix(), Username: u.Username, Name: u.Name, Role: u.RoleCode, Full: acc.Full, Platform: u.PlatformAdmin}
+		IssuedAt: now.Unix(), Expires: exp.Unix(), Username: u.Username, Name: u.Name, Role: u.RoleCode, Full: acc.Full, Platform: u.PlatformAdmin,
+		OrgScope: orgScopeCode(u)}
+	if rs := u.roleCodes(); len(rs) > 1 {
+		c.Roles = rs
+	}
+	if u.EmployeeID != nil {
+		c.Employee = *u.EmployeeID
+	}
 	if !acc.Full {
 		c.Grants = acc.Grants
 	}

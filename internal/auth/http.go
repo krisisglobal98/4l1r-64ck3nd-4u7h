@@ -297,6 +297,9 @@ func (s *Service) Routes(mux *http.ServeMux) {
 		}
 		return a.Access, http.StatusOK, nil
 	})
+	h("GET /auth/directory", func(w http.ResponseWriter, r *http.Request) (any, int, error) {
+		return ok(s.Directory(r.Context(), r.URL.Query().Get("q")))
+	})
 	h("GET /auth/me/sessions", func(w http.ResponseWriter, r *http.Request) (any, int, error) { return ok(s.MySessions(r.Context())) })
 	h("DELETE /auth/me/sessions/{id}", func(w http.ResponseWriter, r *http.Request) (any, int, error) {
 		return none(s.RevokeSession(r.Context(), r.PathValue("id"), true))

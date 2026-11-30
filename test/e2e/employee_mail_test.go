@@ -174,7 +174,7 @@ func TestEmployeeLink(t *testing.T) {
 				found = e["username"] == "budi"
 			}
 		}
-		if len(r.List) != 8 || !found {
+		if len(r.List) != 9 || !found {
 			t.Errorf("options %s", trunc(r.Raw))
 		}
 	})

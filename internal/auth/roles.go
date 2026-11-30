@@ -31,7 +31,8 @@ type RoleDef struct {
 }
 
 const roleSelect = `SELECT r.id, r.code, r.name, coalesce(r.description, ''), r.is_system, r.is_active,
-	(SELECT count(*) FROM auth.membership u WHERE u.role_id = r.id AND NOT u.is_deleted), r.updated_at, ub.name, r.version
+	(SELECT count(*) FROM auth.membership u WHERE NOT u.is_deleted AND (u.role_id = r.id
+		OR EXISTS (SELECT 1 FROM auth.membership_role mr WHERE mr.membership_id = u.id AND mr.role_id = r.id))), r.updated_at, ub.name, r.version
 	FROM auth.role r LEFT JOIN auth.identity ub ON ub.id = r.updated_by`
 
 func scanRole(row pgx.Row) (RoleDef, error) {

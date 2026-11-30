@@ -44,10 +44,17 @@ type Claims struct {
 	Username  string `json:"username"`
 	Name      string `json:"name"`
 	Role      string `json:"role"`
+	// Roles are every role of the member (the primary one first) when they hold more than one.
+	Roles []string `json:"roles,omitempty"`
 	Full      bool   `json:"full,omitempty"`
 	// Platform: the person administers the installation; services let them change the data all companies share
 	// (Portal Master's global reference masters: countries, currencies, Incoterms).
 	Platform bool                `json:"pa,omitempty"`
+	// Employee is the Portal Master Karyawan id of the membership (none for accounts without an employee); OrgScope
+	// the deepest Portal Master unit code of its organisation scope ("*" = every unit, "" = none). Modules use them
+	// to place the person in the organisation (the calendar: their units, the units they head or watch).
+	Employee string `json:"emp,omitempty"`
+	OrgScope string `json:"ou,omitempty"`
 	Grants   map[string][]string `json:"grants,omitempty"`
 	ClientID string              `json:"client_id,omitempty"` // the application the token was issued to (OIDC)
 	Scope    string              `json:"scope,omitempty"`

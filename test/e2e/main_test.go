@@ -61,6 +61,7 @@ var employees = struct {
 	{"id": "01a1f100-0000-7000-8000-000000000006", "code": "E006", "name": "Mail Uji", "nik": "102006", "email": "mail.uji@contoh.co.id", "active": true},
 	{"id": "01a1f100-0000-7000-8000-000000000007", "code": "E007", "name": "Nama Asli", "nik": "102007", "email": nil, "active": true},
 	{"id": "01a1f100-0000-7000-8000-000000000008", "code": "E008", "name": "Rina Ganda", "nik": "102008", "email": "rina.ganda@contoh.co.id", "active": true},
+	{"id": "01a1f100-0000-7000-8000-000000000009", "code": "E009", "name": "Wulan Kalender", "nik": "102009", "email": nil, "active": true},
 }}
 
 // setEmployeeActive switches an employee in the fake Portal Master and makes the service read it again.

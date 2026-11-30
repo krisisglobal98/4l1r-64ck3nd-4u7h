@@ -153,3 +153,17 @@ func (t *tree) names(s Scope) map[string]*string {
 	}
 	return out
 }
+
+// orgScopeCode is the deepest unit code of an account's organisation scope: "*" for every unit (group ALL with nothing
+// chosen below), "" when it has none.
+func orgScopeCode(u *userRow) string {
+	for i := len(fields) - 1; i >= 0; i-- {
+		if c := *fields[i].get(&u.Scope); c != nil && *c != "" {
+			if *c == GroupAll {
+				return "*"
+			}
+			return *c
+		}
+	}
+	return ""
+}
