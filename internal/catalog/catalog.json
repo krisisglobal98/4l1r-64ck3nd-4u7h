@@ -820,6 +820,32 @@
      ]
     },
     {
+     "id": "pm.archiveSource",
+     "name": "Sumber Arsip",
+     "description": "Modul yang boleh menyerahkan dokumen finalnya ke e-Arsip (Persuratan, Freight Forwarding, HR): modul yang tidak terdaftar ditolak.",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "pm.archiveSourceMap",
+     "name": "Peta Klasifikasi Sumber",
+     "description": "Per sumber dan jenis dokumennya: klasifikasi arsip yang diberikan dan apakah langsung ditetapkan. Jenis tanpa peta masuk Kotak Serah Terima.",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
      "id": "pm.building",
      "name": "Gedung & Kantor",
      "description": "Gedung atau kantor perusahaan di sebuah kota, dengan zona waktunya; tempat ruang rapat berada.",
