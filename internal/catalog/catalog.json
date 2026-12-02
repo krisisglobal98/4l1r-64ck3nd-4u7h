@@ -846,6 +846,58 @@
      ]
     },
     {
+     "id": "pm.visitorType",
+     "name": "Jenis Tamu",
+     "description": "Vendor, customer, auditor, regulator, kontraktor, dan lainnya, dengan aturan yang dibawa tiap jenis ke meja penerimaan.",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "pm.visitPurpose",
+     "name": "Tujuan Kunjungan",
+     "description": "Meeting, presentasi, audit, pengiriman barang, interview, maintenance, dan lainnya.",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "pm.receptionPost",
+     "name": "Pos Penerimaan",
+     "description": "Lobi resepsionis dan pos security sebuah gedung: jam layanan dan karyawan yang bertugas di sana.",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "pm.unitReceiver",
+     "name": "Penerima Tamu Unit",
+     "description": "Siapa yang menerima tamu yang tujuannya sebuah unit, bukan orang; yang berikutnya diberi tahu bila yang pertama tidak merespons.",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
      "id": "pm.building",
      "name": "Gedung & Kantor",
      "description": "Gedung atau kantor perusahaan di sebuah kota, dengan zona waktunya; tempat ruang rapat berada.",
@@ -1219,6 +1271,72 @@
      "id": "archive.manage",
      "name": "Pengelola Arsip",
      "description": "Arsiparis: melihat metadata semua arsip (bukan isinya bila terbatas) dan mengoreksinya",
+     "actions": [
+      "read",
+      "update"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "visitor",
+   "name": "Buku Tamu",
+   "menus": [
+    {
+     "id": "visitor.desk",
+     "name": "Meja Tamu",
+     "description": "Petugas pos: registrasi tamu, check-in, check-out, dan penutupan hari di pos yang ditugaskan",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "visitor.my",
+     "name": "Tamu Saya",
+     "description": "Tamu yang datang untuk pengguna itu: menjemput, mengalihkan, dan menandai selesai",
+     "actions": [
+      "read",
+      "update"
+     ]
+    },
+    {
+     "id": "visitor.unit",
+     "name": "Pantau Tamu Unit",
+     "description": "Melihat kunjungan ke unit dalam cakupan organisasi akun",
+     "actions": [
+      "read",
+      "export"
+     ]
+    },
+    {
+     "id": "visitor.emergency",
+     "name": "Keadaan Darurat",
+     "description": "Daftar tamu di lokasi; mengaktifkan keadaan darurat dan roll call di pos yang ditugaskan",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "export"
+     ]
+    },
+    {
+     "id": "visitor.report",
+     "name": "Laporan Kunjungan",
+     "description": "Rekap dan tren kunjungan lintas lokasi",
+     "actions": [
+      "read",
+      "export"
+     ]
+    },
+    {
+     "id": "visitor.manage",
+     "name": "Pengelola Buku Tamu",
+     "description": "Melihat semua kunjungan, mengoreksi, menggabungkan profil tamu, dan menghapus data atas permintaan tamu",
      "actions": [
       "read",
       "update"
@@ -2097,6 +2215,105 @@
      "delete",
      "export",
      "upload"
+    ],
+    "pm.calendarSource": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.archiveSource": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.archiveSourceMap": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.visitorType": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.visitPurpose": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.receptionPost": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.unitReceiver": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "archive.record": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "post",
+     "export",
+     "upload"
+    ],
+    "archive.manage": [
+     "read",
+     "update"
+    ],
+    "visitor.desk": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "visitor.my": [
+     "read",
+     "update"
+    ],
+    "visitor.unit": [
+     "read",
+     "export"
+    ],
+    "visitor.emergency": [
+     "read",
+     "create",
+     "update",
+     "export"
+    ],
+    "visitor.report": [
+     "read",
+     "export"
+    ],
+    "visitor.manage": [
+     "read",
+     "update"
     ]
    }
   },
@@ -2429,6 +2646,26 @@
     ],
     "archive.record": [
      "read"
+    ],
+    "pm.visitorType": [
+     "read",
+     "export"
+    ],
+    "pm.visitPurpose": [
+     "read",
+     "export"
+    ],
+    "pm.receptionPost": [
+     "read",
+     "export"
+    ],
+    "pm.unitReceiver": [
+     "read",
+     "export"
+    ],
+    "visitor.my": [
+     "read",
+     "update"
     ]
    }
   },
@@ -2813,6 +3050,26 @@
      "post",
      "export",
      "upload"
+    ],
+    "pm.visitorType": [
+     "read",
+     "export"
+    ],
+    "pm.visitPurpose": [
+     "read",
+     "export"
+    ],
+    "pm.receptionPost": [
+     "read",
+     "export"
+    ],
+    "pm.unitReceiver": [
+     "read",
+     "export"
+    ],
+    "visitor.my": [
+     "read",
+     "update"
     ]
    }
   },
@@ -3080,6 +3337,22 @@
     ],
     "archive.record": [
      "read"
+    ],
+    "pm.visitorType": [
+     "read"
+    ],
+    "pm.visitPurpose": [
+     "read"
+    ],
+    "pm.receptionPost": [
+     "read"
+    ],
+    "pm.unitReceiver": [
+     "read"
+    ],
+    "visitor.my": [
+     "read",
+     "update"
     ]
    }
   }
