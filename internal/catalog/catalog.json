@@ -898,6 +898,73 @@
      ]
     },
     {
+     "id": "pm.phoneSystem",
+     "name": "Sistem Telepon",
+     "description": "PBX perusahaan: nomor kantor untuk panggilan dari luar, panjang nomor ekstensi, gedung yang dilayani, dan pengelola ekstensinya.",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "pm.phoneExtension",
+     "name": "Nomor Ekstensi",
+     "description": "Ekstensi per gedung, lantai, dan ruangan: status dan siapa yang dijangkau (karyawan, unit, kontak layanan, ruang rapat, pos), dengan riwayat perubahannya.",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "pm.serviceContact",
+     "name": "Kontak Layanan",
+     "description": "Helpdesk, keamanan, klinik, dan nomor darurat yang dihubungi siapa pun yang bertugas, per gedung atau semua gedung.",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload",
+      "approve"
+     ]
+    },
+    {
+     "id": "pm.directoryException",
+     "name": "Pengecualian Direktori",
+     "description": "Karyawan yang disembunyikan dari direktori atau dihubungi lewat ekstensi lain (mis. sekretaris), dengan alasannya.",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload",
+      "approve"
+     ]
+    },
+    {
+     "id": "pm.unitAlias",
+     "name": "Alias Unit",
+     "description": "Kata lain untuk mencari unit di direktori (HRD, AP, TI) tanpa mengubah nama unit.",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
      "id": "pm.building",
      "name": "Gedung & Kantor",
      "description": "Gedung atau kantor perusahaan di sebuah kota, dengan zona waktunya; tempat ruang rapat berada.",
@@ -1340,6 +1407,47 @@
      "actions": [
       "read",
       "update"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "phone-extension",
+   "name": "Phone Extension",
+   "menus": [
+    {
+     "id": "phone.directory",
+     "name": "Direktori",
+     "description": "Mencari karyawan, unit, dan layanan, melihat kartu kontak, menghubungi, dan menyimpan favorit",
+     "actions": [
+      "read"
+     ]
+    },
+    {
+     "id": "phone.request",
+     "name": "Laporkan Data",
+     "description": "Melaporkan ekstensi atau kontak yang salah atau belum ada, dan memantau tindak lanjutnya",
+     "actions": [
+      "read",
+      "create"
+     ]
+    },
+    {
+     "id": "phone.unit",
+     "name": "Kontak Unit",
+     "description": "Mengusulkan perubahan dan memverifikasi kontak unit dalam cakupan organisasi akun",
+     "actions": [
+      "read",
+      "update"
+     ]
+    },
+    {
+     "id": "phone.report",
+     "name": "Laporan Direktori",
+     "description": "Cakupan, kelengkapan, dan kesegaran direktori lintas gedung dan unit",
+     "actions": [
+      "read",
+      "export"
      ]
     }
    ]
@@ -2272,6 +2380,48 @@
      "export",
      "upload"
     ],
+    "pm.phoneSystem": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.phoneExtension": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.serviceContact": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload",
+     "approve"
+    ],
+    "pm.directoryException": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload",
+     "approve"
+    ],
+    "pm.unitAlias": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
     "archive.record": [
      "read",
      "create",
@@ -2314,6 +2464,21 @@
     "visitor.manage": [
      "read",
      "update"
+    ],
+    "phone.directory": [
+     "read"
+    ],
+    "phone.request": [
+     "read",
+     "create"
+    ],
+    "phone.unit": [
+     "read",
+     "update"
+    ],
+    "phone.report": [
+     "read",
+     "export"
     ]
    }
   },
@@ -2663,9 +2828,32 @@
      "read",
      "export"
     ],
+    "pm.phoneSystem": [
+     "read",
+     "export"
+    ],
+    "pm.phoneExtension": [
+     "read",
+     "export"
+    ],
+    "pm.serviceContact": [
+     "read",
+     "export"
+    ],
+    "pm.unitAlias": [
+     "read",
+     "export"
+    ],
     "visitor.my": [
      "read",
      "update"
+    ],
+    "phone.directory": [
+     "read"
+    ],
+    "phone.request": [
+     "read",
+     "create"
     ]
    }
   },
@@ -3067,9 +3255,32 @@
      "read",
      "export"
     ],
+    "pm.phoneSystem": [
+     "read",
+     "export"
+    ],
+    "pm.phoneExtension": [
+     "read",
+     "export"
+    ],
+    "pm.serviceContact": [
+     "read",
+     "export"
+    ],
+    "pm.unitAlias": [
+     "read",
+     "export"
+    ],
     "visitor.my": [
      "read",
      "update"
+    ],
+    "phone.directory": [
+     "read"
+    ],
+    "phone.request": [
+     "read",
+     "create"
     ]
    }
   },
@@ -3350,9 +3561,28 @@
     "pm.unitReceiver": [
      "read"
     ],
+    "pm.phoneSystem": [
+     "read"
+    ],
+    "pm.phoneExtension": [
+     "read"
+    ],
+    "pm.serviceContact": [
+     "read"
+    ],
+    "pm.unitAlias": [
+     "read"
+    ],
     "visitor.my": [
      "read",
      "update"
+    ],
+    "phone.directory": [
+     "read"
+    ],
+    "phone.request": [
+     "read",
+     "create"
     ]
    }
   }
