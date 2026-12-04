@@ -131,16 +131,12 @@ type Access struct {
 	Full        bool           `json:"full"`
 }
 
-// May says whether the access allows action on menu.
+// May says whether the access allows action on menu. Full access leaves the explicit menus out.
 func (a Access) May(menu, action string) bool {
-	return a.Full || slices.Contains(a.Grants[menu], action)
+	return a.Full && !catalog.IsExplicit(menu) || slices.Contains(a.Grants[menu], action)
 }
 
 func (s *Service) access(ctx context.Context, u *userRow) (Access, error) {
-	if u.isAdmin() {
-		return Access{Role: "admin", Roles: u.roleCodes(), Modules: catalog.ModuleIDs(), Grants: catalog.Full(), Full: true}, nil
-	}
-	// The union of the grants of every active role (primary and additional), each action once, in catalog order.
 	granted := catalog.Grants{}
 	ids := slices.Clone(u.ExtraActiveIDs)
 	if u.RoleActive {
@@ -168,6 +164,14 @@ func (s *Service) access(ctx context.Context, u *userRow) (Access, error) {
 		for menu, acts := range granted {
 			granted[menu] = catalog.Order(menu, acts)
 		}
+	}
+	if u.isAdmin() {
+		// Everything, but an explicit menu only when one of the member's roles grants it.
+		g := catalog.Full()
+		for menu, acts := range catalog.ExplicitOnly(granted) {
+			g[menu] = acts
+		}
+		return Access{Role: "admin", Roles: u.roleCodes(), Modules: catalog.ModuleIDs(), Grants: g, Full: true}, nil
 	}
 	var unit *string
 	var all = true

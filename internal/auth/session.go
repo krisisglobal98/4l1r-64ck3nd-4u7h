@@ -13,6 +13,7 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
+	"alir.local/auth-service/internal/catalog"
 	"alir.local/auth-service/internal/mail"
 	"alir.local/auth-service/internal/password"
 	"alir.local/auth-service/internal/platform/apperr"
@@ -116,6 +117,42 @@ func (s *Service) tenantsOf(ctx context.Context, identityID string) ([]TenantRef
 		out = append(out, t)
 	}
 	return out, rows.Err()
+}
+
+// TenantsGranting are the companies where the caller's active membership may do action on menu (each membership's own
+// roles, as it would sign in there).
+func (s *Service) TenantsGranting(ctx context.Context, menu, action string) ([]TenantRef, error) {
+	a := ActorFrom(ctx)
+	if a == nil {
+		return nil, unauthorized("SIGNED_OUT", "Sesi tidak ditemukan. Silakan masuk kembali.")
+	}
+	if menu == "" || action == "" {
+		return nil, &apperr.Error{Status: 400, Code: "BAD_REQUEST", Message: "Sebutkan menu dan action."}
+	}
+	tenants, err := s.tenantsOf(ctx, a.user.IdentityID)
+	if err != nil {
+		return nil, err
+	}
+	out := []TenantRef{}
+	for _, t := range tenants {
+		var mid string
+		if err := s.DB.Q(ctx).QueryRow(ctx, `SELECT id FROM auth.membership WHERE identity_id = $1 AND tenant_id = $2 AND NOT is_deleted AND is_active`,
+			a.user.IdentityID, t.ID).Scan(&mid); err != nil {
+			continue
+		}
+		u, err := s.userByID(ctx, t.ID, mid, false)
+		if err != nil || !u.usable() || !s.employeeOK(ctx, u) {
+			continue
+		}
+		acc, err := s.access(ctx, u)
+		if err != nil {
+			return nil, err
+		}
+		if acc.May(menu, action) {
+			out = append(out, t)
+		}
+	}
+	return out, nil
 }
 
 // LookupTenant answers whether a company code exists (the sign-in page of a company's address shows its name).
@@ -501,6 +538,9 @@ func (s *Service) issue(ctx context.Context, u *userRow, sid string, now time.Ti
 	}
 	if !acc.Full {
 		c.Grants = acc.Grants
+	} else {
+		// Full access leaves the explicit menus out: the ones a role grants travel as a list.
+		c.Grants = catalog.ExplicitOnly(acc.Grants)
 	}
 	// Until the password is changed the session may do nothing else, in this service or any other: the token
 	// grants nothing (the answer still tells the page why).

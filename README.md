@@ -103,6 +103,16 @@ For development, a local catcher: `docker run -d -p 1025:1025 -p 8025:8025 axlle
 `SMTP_PORT=1025`, `SMTP_TLS=none`, and read the mail at http://localhost:8025. Mail queued before SMTP was set is
 sent once the service restarts with it.
 
+## Explicit menus and service tokens
+
+- A catalog menu flagged `explicit` (first: `em.private`, employees' personal and sensitive data) is not part of full
+  access: an Admin holds it only through a role that grants it (an additional role works). A full-access token then
+  carries `full: true` plus `grants` with the explicit menus only.
+- `POST /internal/service-token` (header `X-Service-Secret`, body `{service, tenantId}`) gives an ALIR service a
+  5-minute token of its own in one company, with fixed grants (`ServiceAccounts` in `internal/auth/servicetoken.go`).
+  Secrets: `AUTH_SERVICE_SECRETS=em=<secret>,…` (32+ characters each). First user: Employee Management (`em`, subject
+  `…0e01`), which alone changes Karyawan in Portal Master once a company keeps its employees there.
+
 ## Accounts and scope
 The organisation scope of an account is Portal Master unit codes (group → region → wilayah → company → operational
 unit → organisation levels 1–3), checked against a copy of the Portal Master tree (read with a service token, at most

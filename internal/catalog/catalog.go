@@ -16,6 +16,9 @@ type Menu struct {
 	Name        string   `json:"name"`
 	Description string   `json:"description"`
 	Actions     []string `json:"actions"`
+	// Explicit: full access (the Admin role) does not include the menu; a role must grant it (e.g. em.private, the
+	// personal and sensitive data of employees, decision E9 of Employee Management).
+	Explicit bool `json:"explicit,omitempty"`
 }
 
 type Module struct {
@@ -54,13 +57,33 @@ func init() {
 
 func Modules() []Module { return data.Catalog }
 
-// Full is every action of every menu: the built-in Admin.
+// Full is every action of every menu but the explicit ones: the built-in Admin.
 func Full() Grants {
 	g := Grants{}
 	for id, m := range menus {
-		g[id] = slices.Clone(m.Actions)
+		if !m.Explicit {
+			g[id] = slices.Clone(m.Actions)
+		}
 	}
 	return g
+}
+
+// IsExplicit says whether full access leaves the menu out (a role must grant it).
+func IsExplicit(menu string) bool { return menus[menu].Explicit }
+
+// ExplicitOnly keeps the grants of g on explicit menus (what a full-access token still carries as a list); nil when
+// there are none.
+func ExplicitOnly(g Grants) Grants {
+	var out Grants
+	for id, a := range g {
+		if IsExplicit(id) && len(a) > 0 {
+			if out == nil {
+				out = Grants{}
+			}
+			out[id] = slices.Clone(a)
+		}
+	}
+	return out
 }
 
 // Default are the grants a built-in role starts with (none for the others).

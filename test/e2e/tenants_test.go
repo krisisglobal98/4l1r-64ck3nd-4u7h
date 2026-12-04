@@ -5,6 +5,7 @@
 package e2e
 
 import (
+	"slices"
 	"strings"
 	"sync/atomic"
 	"testing"
@@ -160,6 +161,22 @@ func TestTenantsPositive(t *testing.T) {
 		}
 		if x := must(t, s.send(t, "POST", "/auth/refresh", nil), 200); tenantOf(x) != "gan" {
 			t.Errorf("refresh keeps the company switched to: %s", x.Raw)
+		}
+		// Group views: the companies whose membership grants a menu, each by its own roles (analyst in beta reads the
+		// employee reports; an explicit menu is nobody's by full access).
+		g := must(t, s.do(t, "GET", "/auth/me/tenants-granting?menu=em.report&action=read", nil), 200)
+		var got []string
+		for _, x := range g.List {
+			got = append(got, x["code"].(string))
+		}
+		if !slices.Contains(got, "beta") {
+			t.Errorf("granting em.report: %v", got)
+		}
+		if g := must(t, s.do(t, "GET", "/auth/me/tenants-granting?menu=em.private&action=read", nil), 200); len(g.List) != 0 {
+			t.Errorf("explicit menu: %s", g.Raw)
+		}
+		if r := s.do(t, "GET", "/auth/me/tenants-granting", nil); r.Status != 400 {
+			t.Errorf("no menu: %d", r.Status)
 		}
 	})
 

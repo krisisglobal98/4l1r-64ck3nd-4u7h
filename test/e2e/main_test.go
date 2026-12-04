@@ -146,7 +146,8 @@ func TestMain(m *testing.M) {
 		panic(err)
 	}
 	pm := fakePM()
-	cfg := config.Config{Issuer: "alir-auth", AccessTTL: 15 * time.Minute, CookieSecure: false, CookiePath: "/auth", AdminUsername: "admin", AdminPassword: adminPassword, PMURL: pm.URL, AppBaseURL: "http://alir.test", SSOCookiePath: "/oauth2"}
+	cfg := config.Config{Issuer: "alir-auth", AccessTTL: 15 * time.Minute, CookieSecure: false, CookiePath: "/auth", AdminUsername: "admin", AdminPassword: adminPassword, PMURL: pm.URL, AppBaseURL: "http://alir.test", SSOCookiePath: "/oauth2",
+		ServiceSecrets: map[string]string{"em": testServiceSecret}}
 	svc = &auth.Service{DB: db, Keys: keys, Cfg: cfg, Codes: codeprefix.Postgres{DB: db}, Now: now,
 		Org: &auth.Org{PMURL: pm.URL, Keys: keys, Issuer: cfg.Issuer, Client: pm.Client()}}
 	if _, err := svc.Bootstrap(ctx); err != nil {
@@ -166,6 +167,9 @@ func TestMain(m *testing.M) {
 	db.Pool.Close()
 	os.Exit(code)
 }
+
+// testServiceSecret is the Employee Management service's secret in the suite.
+const testServiceSecret = "em-test-secret-0123456789abcdef0123456789"
 
 // testSecretKey seals the suite's secrets (32 zero-free bytes, base64).
 const testSecretKey = "dGVzdC1rZXktdGVzdC1rZXktdGVzdC1rZXktMzJieXQ="

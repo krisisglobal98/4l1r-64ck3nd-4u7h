@@ -616,12 +616,11 @@ func (s *Service) userTokens(ctx context.Context, c *OAuthClient, u *userRow, si
 			return TokenResponse{}, err
 		}
 		switch {
-		case c.Module != nil && acc.Full:
-			claims.Grants = moduleGrants(catalog.Full(), *c.Module)
 		case c.Module != nil:
 			claims.Grants = moduleGrants(acc.Grants, *c.Module)
 		case acc.Full:
 			claims.Full = true
+			claims.Grants = catalog.ExplicitOnly(acc.Grants)
 		default:
 			claims.Grants = acc.Grants
 		}

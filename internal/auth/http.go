@@ -78,6 +78,15 @@ func (s *Service) Routes(mux *http.ServeMux) {
 		_ = httpx.JSON(w, http.StatusOK, s.Keys.JWKS())
 	}))
 
+	/* Service tokens (another ALIR service acting as itself in one company) */
+	h("POST /internal/service-token", func(w http.ResponseWriter, r *http.Request) (any, int, error) {
+		b, err := body(r)
+		if err != nil {
+			return nil, 0, err
+		}
+		return ok(s.ServiceToken(r.Context(), r.Header.Get("X-Service-Secret"), b))
+	})
+
 	/* Sign-in */
 	h("GET /auth/login-options", func(w http.ResponseWriter, r *http.Request) (any, int, error) {
 		return ok(s.LoginOptions(r.Context(), tenantKey(r)))
@@ -296,6 +305,11 @@ func (s *Service) Routes(mux *http.ServeMux) {
 			return nil, 0, unauthorized("SIGNED_OUT", "Sesi tidak ditemukan. Silakan masuk kembali.")
 		}
 		return a.Access, http.StatusOK, nil
+	})
+	// The companies of the caller's memberships whose access allows action on menu (group views: a module asks with
+	// the person's token, then aggregates over those companies only).
+	h("GET /auth/me/tenants-granting", func(w http.ResponseWriter, r *http.Request) (any, int, error) {
+		return ok(s.TenantsGranting(r.Context(), r.URL.Query().Get("menu"), r.URL.Query().Get("action")))
 	})
 	h("GET /auth/directory", func(w http.ResponseWriter, r *http.Request) (any, int, error) {
 		return ok(s.Directory(r.Context(), r.URL.Query().Get("q")))

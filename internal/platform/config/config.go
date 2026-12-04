@@ -43,6 +43,9 @@ type Config struct {
 	SecretKey string
 	// SMTPAllowOnly, when not empty, is the only addresses ("a@b.co") and domains ("@b.co") mail may go to.
 	SMTPAllowOnly []string
+	// ServiceSecrets are the shared secrets of the ALIR services that ask for a service token (AUTH_SERVICE_SECRETS,
+	// "em=<secret>,…"; at least 32 characters each). A service without one gets no token.
+	ServiceSecrets map[string]string
 }
 
 func Load() (Config, error) {
@@ -77,6 +80,17 @@ func Load() (Config, error) {
 		if x = strings.TrimSpace(x); x != "" {
 			c.SMTPAllowOnly = append(c.SMTPAllowOnly, x)
 		}
+	}
+	c.ServiceSecrets = map[string]string{}
+	for _, x := range strings.Split(os.Getenv("AUTH_SERVICE_SECRETS"), ",") {
+		name, secret, ok := strings.Cut(strings.TrimSpace(x), "=")
+		if !ok || name == "" {
+			continue
+		}
+		if len(secret) < 32 {
+			return c, fmt.Errorf("AUTH_SERVICE_SECRETS: the secret of %s must have at least 32 characters (openssl rand -hex 32)", name)
+		}
+		c.ServiceSecrets[name] = secret
 	}
 	if c.SecretKey == "" {
 		return c, fmt.Errorf("AUTH_SECRET_KEY is required (32 bytes, base64: openssl rand -base64 32)")

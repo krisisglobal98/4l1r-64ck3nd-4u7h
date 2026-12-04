@@ -231,7 +231,7 @@
     {
      "id": "pm.employee",
      "name": "Karyawan",
-     "description": "Induk karyawan: NIK, status, dan pendidikan",
+     "description": "Induk karyawan: No. Induk Karyawan, jenis hubungan kerja, dan pendidikan",
      "actions": [
       "read",
       "create",
@@ -582,8 +582,47 @@
     },
     {
      "id": "pm.employmentStatus",
-     "name": "Status Kepegawaian",
-     "description": "Status hubungan kerja karyawan.",
+     "name": "Jenis Hubungan Kerja",
+     "description": "Jenis hubungan kerja karyawan: tetap, kontrak, harian lepas, magang, alih daya. Masa percobaan dicatat sebagai tanggal pada hubungan kerja, bukan jenis.",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "pm.workLocation",
+     "name": "Lokasi Kerja",
+     "description": "Tempat karyawan bekerja: kantor pusat, cabang, kebun, pabrik, gudang, atau kerja jarak jauh, dengan gedung di dalamnya.",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "pm.changeReason",
+     "name": "Alasan Perubahan",
+     "description": "Alasan perubahan penugasan, status kepegawaian, berakhirnya hubungan kerja, dan koreksi data.",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "pm.employeeDocumentType",
+     "name": "Jenis Dokumen Karyawan",
+     "description": "Dokumen kepegawaian: siapa yang wajib memilikinya, sensitif atau tidak, masa berlaku, dan siapa yang mengunggah.",
      "actions": [
       "read",
       "create",
@@ -1516,53 +1555,104 @@
     {
      "id": "em.employee",
      "name": "Data Karyawan",
-     "description": "Induk data karyawan",
+     "description": "Profil, hubungan kerja, dan penugasan karyawan",
      "actions": [
       "read",
       "create",
       "update",
       "delete",
-      "approve",
       "export",
       "upload"
      ]
     },
     {
-     "id": "em.structure",
-     "name": "Struktur Organisasi",
-     "description": "Jabatan dan atasan",
+     "id": "em.private",
+     "name": "Data Pribadi & Sensitif",
+     "description": "Alamat, kontak pribadi, NIK KTP, NPWP, rekening, dokumen identitas. Tidak termasuk akses penuh Admin.",
      "actions": [
       "read",
       "update",
       "export"
-     ]
+     ],
+     "explicit": true
     },
     {
-     "id": "em.mutation",
-     "name": "Mutasi & Promosi",
-     "description": "Perpindahan jabatan",
+     "id": "em.assignment",
+     "name": "Penugasan & Status",
+     "description": "Mutasi, promosi, status kepegawaian, dan berakhirnya hubungan kerja",
      "actions": [
       "read",
       "create",
       "update",
       "delete",
-      "own",
       "submit",
       "approve",
-      "reject",
-      "unapprove",
-      "post"
+      "reject"
      ]
     },
     {
-     "id": "em.attendance",
-     "name": "Kehadiran",
-     "description": "Rekap absensi",
+     "id": "em.correction",
+     "name": "Koreksi Data",
+     "description": "Memperbaiki data yang salah sejak awal; tercatat di jejak audit",
+     "actions": [
+      "read",
+      "update"
+     ]
+    },
+    {
+     "id": "em.request",
+     "name": "Pengajuan Perubahan",
+     "description": "Verifikasi perubahan data yang diajukan karyawan",
      "actions": [
       "read",
       "approve",
-      "export",
-      "upload"
+      "reject"
+     ]
+    },
+    {
+     "id": "em.team",
+     "name": "Tim Saya",
+     "description": "Anggota tim dan perubahan yang akan datang; usulan perubahan",
+     "actions": [
+      "read",
+      "create"
+     ]
+    },
+    {
+     "id": "em.report",
+     "name": "Laporan Kepegawaian",
+     "description": "Jumlah karyawan, masuk dan keluar, kelengkapan data",
+     "actions": [
+      "read",
+      "export"
+     ]
+    },
+    {
+     "id": "em.audit",
+     "name": "Jejak Audit",
+     "description": "Riwayat perubahan dan akses data sensitif",
+     "actions": [
+      "read",
+      "export"
+     ]
+    },
+    {
+     "id": "em.integration",
+     "name": "Integrasi",
+     "description": "Langganan event modul lain, pemantauan pengiriman, perbandingan data sistem lain",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete"
+     ]
+    },
+    {
+     "id": "em.group",
+     "name": "Ringkasan Grup",
+     "description": "Angka agregat seluruh perusahaan grup: jumlah karyawan, masuk, keluar",
+     "actions": [
+      "read"
      ]
     }
    ]
@@ -1571,8 +1661,6 @@
  "roles": [
   {
    "code": "admin",
-   "name": "Admin",
-   "description": "Semua menu, termasuk pengguna dan koneksi",
    "grants": {
     "auth.overview": [
      "read"
@@ -1917,6 +2005,30 @@
      "export",
      "upload"
     ],
+    "pm.workLocation": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.changeReason": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.employeeDocumentType": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
     "pm.education": [
      "read",
      "create",
@@ -2011,6 +2123,136 @@
      "upload"
     ],
     "pm.calendarGroup": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.calendarSource": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.retentionSchedule": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.securityLevel": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.protectionCategory": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.archiveClass": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.archiveSource": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.archiveSourceMap": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.visitorType": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.visitPurpose": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.receptionPost": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.unitReceiver": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.phoneSystem": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.phoneExtension": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.serviceContact": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload",
+     "approve"
+    ],
+    "pm.directoryException": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload",
+     "approve"
+    ],
+    "pm.unitAlias": [
      "read",
      "create",
      "update",
@@ -2224,203 +2466,11 @@
      "read",
      "create",
      "update",
-     "delete"
+     "delete",
+     "approve"
     ],
     "calendar.unit": [
      "read"
-    ],
-    "ess.profile": [
-     "read",
-     "update"
-    ],
-    "ess.leave": [
-     "read",
-     "create",
-     "update",
-     "delete",
-     "own",
-     "submit",
-     "approve",
-     "reject",
-     "unapprove"
-    ],
-    "ess.claim": [
-     "read",
-     "create",
-     "update",
-     "delete",
-     "own",
-     "submit",
-     "approve",
-     "reject",
-     "unapprove",
-     "post"
-    ],
-    "ess.payslip": [
-     "read",
-     "export"
-    ],
-    "em.employee": [
-     "read",
-     "create",
-     "update",
-     "delete",
-     "approve",
-     "export",
-     "upload"
-    ],
-    "em.structure": [
-     "read",
-     "update",
-     "export"
-    ],
-    "em.mutation": [
-     "read",
-     "create",
-     "update",
-     "delete",
-     "own",
-     "submit",
-     "approve",
-     "reject",
-     "unapprove",
-     "post"
-    ],
-    "em.attendance": [
-     "read",
-     "approve",
-     "export",
-     "upload"
-    ],
-    "pm.retentionSchedule": [
-     "read",
-     "create",
-     "update",
-     "delete",
-     "export",
-     "upload"
-    ],
-    "pm.securityLevel": [
-     "read",
-     "create",
-     "update",
-     "delete",
-     "export",
-     "upload"
-    ],
-    "pm.protectionCategory": [
-     "read",
-     "create",
-     "update",
-     "delete",
-     "export",
-     "upload"
-    ],
-    "pm.archiveClass": [
-     "read",
-     "create",
-     "update",
-     "delete",
-     "export",
-     "upload"
-    ],
-    "pm.calendarSource": [
-     "read",
-     "create",
-     "update",
-     "delete",
-     "export",
-     "upload"
-    ],
-    "pm.archiveSource": [
-     "read",
-     "create",
-     "update",
-     "delete",
-     "export",
-     "upload"
-    ],
-    "pm.archiveSourceMap": [
-     "read",
-     "create",
-     "update",
-     "delete",
-     "export",
-     "upload"
-    ],
-    "pm.visitorType": [
-     "read",
-     "create",
-     "update",
-     "delete",
-     "export",
-     "upload"
-    ],
-    "pm.visitPurpose": [
-     "read",
-     "create",
-     "update",
-     "delete",
-     "export",
-     "upload"
-    ],
-    "pm.receptionPost": [
-     "read",
-     "create",
-     "update",
-     "delete",
-     "export",
-     "upload"
-    ],
-    "pm.unitReceiver": [
-     "read",
-     "create",
-     "update",
-     "delete",
-     "export",
-     "upload"
-    ],
-    "pm.phoneSystem": [
-     "read",
-     "create",
-     "update",
-     "delete",
-     "export",
-     "upload"
-    ],
-    "pm.phoneExtension": [
-     "read",
-     "create",
-     "update",
-     "delete",
-     "export",
-     "upload"
-    ],
-    "pm.serviceContact": [
-     "read",
-     "create",
-     "update",
-     "delete",
-     "export",
-     "upload",
-     "approve"
-    ],
-    "pm.directoryException": [
-     "read",
-     "create",
-     "update",
-     "delete",
-     "export",
-     "upload",
-     "approve"
-    ],
-    "pm.unitAlias": [
-     "read",
-     "create",
-     "update",
-     "delete",
-     "export",
-     "upload"
     ],
     "archive.record": [
      "read",
@@ -2479,13 +2529,89 @@
     "phone.report": [
      "read",
      "export"
+    ],
+    "ess.profile": [
+     "read",
+     "update"
+    ],
+    "ess.leave": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "own",
+     "submit",
+     "approve",
+     "reject",
+     "unapprove"
+    ],
+    "ess.claim": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "own",
+     "submit",
+     "approve",
+     "reject",
+     "unapprove",
+     "post"
+    ],
+    "ess.payslip": [
+     "read",
+     "export"
+    ],
+    "em.employee": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "em.assignment": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "submit",
+     "approve",
+     "reject"
+    ],
+    "em.correction": [
+     "read",
+     "update"
+    ],
+    "em.request": [
+     "read",
+     "approve",
+     "reject"
+    ],
+    "em.team": [
+     "read",
+     "create"
+    ],
+    "em.report": [
+     "read",
+     "export"
+    ],
+    "em.audit": [
+     "read",
+     "export"
+    ],
+    "em.integration": [
+     "read",
+     "create",
+     "update",
+     "delete"
+    ],
+    "em.group": [
+     "read"
     ]
    }
   },
   {
    "code": "analyst",
-   "name": "Analis",
-   "description": "Analisis, set data, laporan, templat",
    "grants": {
     "auth.overview": [
      "read"
@@ -2736,17 +2862,6 @@
      "read",
      "export"
     ],
-    "em.structure": [
-     "read",
-     "export"
-    ],
-    "em.mutation": [
-     "read"
-    ],
-    "em.attendance": [
-     "read",
-     "export"
-    ],
     "pm.systemParameter": [
      "read",
      "export"
@@ -2854,13 +2969,18 @@
     "phone.request": [
      "read",
      "create"
+    ],
+    "em.assignment": [
+     "read"
+    ],
+    "em.report": [
+     "read",
+     "export"
     ]
    }
   },
   {
    "code": "publisher",
-   "name": "Penerbit",
-   "description": "Menyetujui dan menayangkan halaman Publikasi",
    "grants": {
     "pm.overview": [
      "read"
@@ -3286,8 +3406,6 @@
   },
   {
    "code": "viewer",
-   "name": "Pembaca",
-   "description": "Melihat dasbor dan analisis",
    "grants": {
     "pm.overview": [
      "read"
@@ -3586,24 +3704,5 @@
     ]
    }
   }
- ],
- "policy": {
-  "passwordMinLength": 8,
-  "requireUppercase": false,
-  "requireNumber": true,
-  "requireSymbol": false,
-  "passwordExpiryDays": 0,
-  "passwordHistory": 0,
-  "maxFailedAttempts": 5,
-  "lockoutMinutes": 15,
-  "sessionHours": 8,
-  "idleMinutes": 0,
-  "allowConcurrentSessions": true,
-  "allowLocalLogin": true,
-  "ssoEnabled": false,
-  "ssoIssuer": null,
-  "ssoClientId": null,
-  "updatedAt": "2026-10-21T03:03:06.172Z",
-  "updatedBy": "Administrator"
- }
+ ]
 }
