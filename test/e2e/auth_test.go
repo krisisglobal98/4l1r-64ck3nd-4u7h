@@ -423,7 +423,7 @@ func TestRolesAndAccess(t *testing.T) {
 		if !strings.HasPrefix(code, "MRL") || r.Obj["system"] != false {
 			t.Errorf("role %s", r.Raw)
 		}
-		must(t, a.do(t, "PUT", "/roles/"+code+"/permissions", map[string]any{"grants": map[string]any{"pm.orgUnit": []string{"read", "export"}, "ess.leave": []string{"read", "create"}}}), 200)
+		must(t, a.do(t, "PUT", "/roles/"+code+"/permissions", map[string]any{"grants": map[string]any{"pm.orgUnit": []string{"read", "export"}, "ess.service": []string{"read", "create"}}}), 200)
 		u, _ := newUser(t, a, code)
 		c := newClient()
 		acc := must(t, c.login(t, u, "Tetap2026x"), 200).Obj["access"].(map[string]any)
@@ -466,7 +466,7 @@ func TestRolesAndAccess(t *testing.T) {
 
 	t.Run("AR03 unit access limits the modules of users at the unit, not above it", func(t *testing.T) {
 		r := must(t, a.do(t, "POST", "/roles", map[string]any{"name": "Dua Modul"}), 201).str("code")
-		must(t, a.do(t, "PUT", "/roles/"+r+"/permissions", map[string]any{"grants": map[string]any{"pm.orgUnit": []string{"read"}, "ess.leave": []string{"read"}}}), 200)
+		must(t, a.do(t, "PUT", "/roles/"+r+"/permissions", map[string]any{"grants": map[string]any{"pm.orgUnit": []string{"read"}, "ess.service": []string{"read"}}}), 200)
 		must(t, a.do(t, "PUT", "/access/units/C11-E1", map[string]any{"all": false, "modules": []string{"employee-self-service"}}), 200)
 		defer a.do(t, "PUT", "/access/units/C11-E1", map[string]any{"all": true})
 		u, _ := newUser(t, a, r)

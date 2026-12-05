@@ -29,6 +29,7 @@ type ServiceAccount struct {
 // em, Employee Management (ALIR_EM_SERVICE): it alone changes Karyawan in Portal Master once a company keeps its
 // employees there (Portal Master's EMPLOYEE_SOURCE = EM, decision E2), switches that parameter, and fills the holders of
 // positions; it reads the organisation and the masters a Karyawan points to. Portal Master knows the subject as access.ServiceEM.
+// It also sends the status of change requests and documents to Employee Self Service (ess.feed).
 var ServiceAccounts = map[string]ServiceAccount{
 	"em": {Subject: "00000000-0000-7000-8000-000000000e01", Username: "svc-em", Name: "Employee Management", Grants: catalog.Grants{
 		"pm.employee": {"read", "create", "update", "delete"}, "pm.position": {"read", "update"},
@@ -37,6 +38,23 @@ var ServiceAccounts = map[string]ServiceAccount{
 		"pm.education": {"read"}, "pm.workShift": {"read"}, "pm.bank": {"read"}, "pm.city": {"read"},
 		// EMPLOYEE_SOURCE: the switch a company makes once its employees are moved in (Employee Management, stage 1).
 		"pm.systemParameter": {"read", "create", "update"},
+		// The status of employees' change requests and documents for Pengajuan Saya (Employee Self Service), and the
+		// module's notifications to the central Notification module.
+		"ess.feed": {"create"}, "notify.send": {"create"},
+	}},
+	// ess, Employee Self Service (ALIR_ESS_SERVICE): reads the catalog, the HR teams, Karyawan, the organisation, the
+	// working days, the numbering and the delegations; the employees' placement from Employee Management (em.essLink, a
+	// menu no role can hold); sends notifications through the central Notification module (notify.send).
+	"ess": {Subject: "00000000-0000-7000-8000-000000000e02", Username: "svc-ess", Name: "Employee Self Service", Grants: catalog.Grants{
+		"pm.employee": {"read"}, "pm.orgUnit": {"read"}, "pm.orgLevel": {"read"}, "pm.position": {"read"}, "pm.jabatan": {"read"},
+		"pm.employmentStatus": {"read"}, "pm.workLocation": {"read"}, "pm.employeeDocumentType": {"read"},
+		"pm.employeeServiceType": {"read"}, "pm.employeeServiceTeam": {"read"}, "pm.delegation": {"read"}, "pm.numbering": {"read"},
+		"pm.holiday": {"read"}, "pm.workCalendar": {"read"}, "pm.companyProfile": {"read"},
+		"em.essLink": {"read"}, "notify.send": {"create"},
+	}},
+	// notify, the central Notification module (ALIR_NOTIFY_SERVICE): reads Karyawan for the email address of a recipient.
+	"notify": {Subject: "00000000-0000-7000-8000-000000000e03", Username: "svc-notify", Name: "Notifikasi", Grants: catalog.Grants{
+		"pm.employee": {"read"},
 	}},
 }
 

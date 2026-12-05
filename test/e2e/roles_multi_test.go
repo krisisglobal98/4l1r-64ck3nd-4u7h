@@ -17,7 +17,7 @@ func TestMultipleRoles(t *testing.T) {
 		return code
 	}
 	r1 := newRole("Arsiparis", map[string]any{"pm.orgUnit": []string{"read", "export"}})
-	r2 := newRole("Admin Arsip Unit", map[string]any{"pm.orgUnit": []string{"read", "create"}, "ess.leave": []string{"read"}})
+	r2 := newRole("Admin Arsip Unit", map[string]any{"pm.orgUnit": []string{"read", "create"}, "ess.service": []string{"read"}})
 	u, id := newUser(t, a, r1)
 
 	t.Run("MR01 additional roles: stored without the primary, unknown ones refused", func(t *testing.T) {
@@ -44,7 +44,7 @@ func TestMultipleRoles(t *testing.T) {
 		res := must(t, c.login(t, u, "Tetap2026x"), 200)
 		acc := res.Obj["access"].(map[string]any)
 		g := acc["grants"].(map[string]any)
-		if fmt.Sprint(g["pm.orgUnit"]) != "[read create export]" || fmt.Sprint(g["ess.leave"]) != "[read]" || acc["full"] != false {
+		if fmt.Sprint(g["pm.orgUnit"]) != "[read create export]" || fmt.Sprint(g["ess.service"]) != "[read]" || acc["full"] != false {
 			t.Fatalf("access %v", acc)
 		}
 		if fmt.Sprint(acc["roles"]) != fmt.Sprintf("[%s %s]", r1, r2) || acc["role"] != r1 {

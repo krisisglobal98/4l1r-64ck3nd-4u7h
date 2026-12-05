@@ -542,45 +542,6 @@
      ]
     },
     {
-     "id": "pm.leaveType",
-     "name": "Jenis Cuti",
-     "description": "Jenis cuti yang bisa diajukan karyawan dan kuotanya.",
-     "actions": [
-      "read",
-      "create",
-      "update",
-      "delete",
-      "export",
-      "upload"
-     ]
-    },
-    {
-     "id": "pm.permitType",
-     "name": "Jenis Izin",
-     "description": "Izin tidak masuk atau meninggalkan kerja selain cuti.",
-     "actions": [
-      "read",
-      "create",
-      "update",
-      "delete",
-      "export",
-      "upload"
-     ]
-    },
-    {
-     "id": "pm.reimbursementType",
-     "name": "Jenis Reimbursement",
-     "description": "Klaim penggantian biaya dan plafon per tahun.",
-     "actions": [
-      "read",
-      "create",
-      "update",
-      "delete",
-      "export",
-      "upload"
-     ]
-    },
-    {
      "id": "pm.employmentStatus",
      "name": "Jenis Hubungan Kerja",
      "description": "Jenis hubungan kerja karyawan: tetap, kontrak, harian lepas, magang, alih daya. Masa percobaan dicatat sebagai tanggal pada hubungan kerja, bukan jenis.",
@@ -623,6 +584,32 @@
      "id": "pm.employeeDocumentType",
      "name": "Jenis Dokumen Karyawan",
      "description": "Dokumen kepegawaian: siapa yang wajib memilikinya, sensitif atau tidak, masa berlaku, dan siapa yang mengunggah.",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "pm.employeeServiceType",
+     "name": "Jenis Layanan Karyawan",
+     "description": "Katalog layanan Employee Self Service: isian, persetujuan, target, hasil",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "pm.employeeServiceTeam",
+     "name": "Tim Layanan Karyawan",
+     "description": "Tim HR yang melayani pengajuan karyawan per lokasi kerja",
      "actions": [
       "read",
       "create",
@@ -1505,45 +1492,22 @@
      ]
     },
     {
-     "id": "ess.leave",
-     "name": "Pengajuan Cuti",
-     "description": "Cuti dan izin",
+     "id": "ess.service",
+     "name": "Layanan & Pengajuan Saya",
+     "description": "Meminta layanan HR, memantau semua pengajuan sendiri, membaca pengumuman",
      "actions": [
       "read",
       "create",
-      "update",
-      "delete",
-      "own",
-      "submit",
-      "approve",
-      "reject",
-      "unapprove"
+      "update"
      ]
     },
     {
-     "id": "ess.claim",
-     "name": "Klaim Biaya",
-     "description": "Penggantian biaya",
+     "id": "ess.onBehalf",
+     "name": "Pengajuan atas Nama",
+     "description": "Mencatat pengajuan layanan untuk karyawan unit dalam cakupan organisasi akun (tanpa membuka isi layanan sensitif)",
      "actions": [
       "read",
-      "create",
-      "update",
-      "delete",
-      "own",
-      "submit",
-      "approve",
-      "reject",
-      "unapprove",
-      "post"
-     ]
-    },
-    {
-     "id": "ess.payslip",
-     "name": "Slip Gaji",
-     "description": "Slip gaji bulanan",
-     "actions": [
-      "read",
-      "export"
+      "create"
      ]
     }
    ]
@@ -1653,6 +1617,48 @@
      "description": "Angka agregat seluruh perusahaan grup: jumlah karyawan, masuk, keluar",
      "actions": [
       "read"
+     ]
+    },
+    {
+     "id": "em.service",
+     "name": "Layanan Karyawan",
+     "description": "Antrean pengajuan layanan HR: mengambil, klarifikasi, mengembalikan, menolak, menyelesaikan; Approve = persetujuan HR Manager dan pengalihan",
+     "actions": [
+      "read",
+      "update",
+      "approve",
+      "reject",
+      "export"
+     ]
+    },
+    {
+     "id": "em.serviceSensitive",
+     "name": "Layanan Sensitif",
+     "description": "Membuka isi jenis layanan sensitif (mis. surat keterangan penghasilan). Tidak termasuk akses penuh Admin.",
+     "actions": [
+      "read"
+     ],
+     "explicit": true
+    },
+    {
+     "id": "em.announcement",
+     "name": "Pengumuman",
+     "description": "Menulis pengumuman bersasaran untuk karyawan; Approve = menerbitkan dan mencabut",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "approve"
+     ]
+    },
+    {
+     "id": "em.serviceReport",
+     "name": "Laporan Layanan",
+     "description": "Volume, waktu selesai, capaian target, tingkat mandiri, dan adopsi layanan karyawan",
+     "actions": [
+      "read",
+      "export"
      ]
     }
    ]
@@ -1966,30 +1972,6 @@
      "upload"
     ],
     "pm.fleet": [
-     "read",
-     "create",
-     "update",
-     "delete",
-     "export",
-     "upload"
-    ],
-    "pm.leaveType": [
-     "read",
-     "create",
-     "update",
-     "delete",
-     "export",
-     "upload"
-    ],
-    "pm.permitType": [
-     "read",
-     "create",
-     "update",
-     "delete",
-     "export",
-     "upload"
-    ],
-    "pm.reimbursementType": [
      "read",
      "create",
      "update",
@@ -2534,33 +2516,6 @@
      "read",
      "update"
     ],
-    "ess.leave": [
-     "read",
-     "create",
-     "update",
-     "delete",
-     "own",
-     "submit",
-     "approve",
-     "reject",
-     "unapprove"
-    ],
-    "ess.claim": [
-     "read",
-     "create",
-     "update",
-     "delete",
-     "own",
-     "submit",
-     "approve",
-     "reject",
-     "unapprove",
-     "post"
-    ],
-    "ess.payslip": [
-     "read",
-     "export"
-    ],
     "em.employee": [
      "read",
      "create",
@@ -2607,6 +2562,49 @@
     ],
     "em.group": [
      "read"
+    ],
+    "ess.service": [
+     "read",
+     "create",
+     "update"
+    ],
+    "pm.employeeServiceType": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.employeeServiceTeam": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "ess.onBehalf": [
+     "read",
+     "create"
+    ],
+    "em.service": [
+     "read",
+     "update",
+     "approve",
+     "reject",
+     "export"
+    ],
+    "em.announcement": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "approve"
+    ],
+    "em.serviceReport": [
+     "read",
+     "export"
     ]
    }
   },
@@ -2753,18 +2751,6 @@
      "read",
      "export"
     ],
-    "pm.leaveType": [
-     "read",
-     "export"
-    ],
-    "pm.permitType": [
-     "read",
-     "export"
-    ],
-    "pm.reimbursementType": [
-     "read",
-     "export"
-    ],
     "pm.holiday": [
      "read",
      "export"
@@ -2841,22 +2827,6 @@
     "ess.profile": [
      "read",
      "update"
-    ],
-    "ess.leave": [
-     "read",
-     "create",
-     "update",
-     "submit"
-    ],
-    "ess.claim": [
-     "read",
-     "create",
-     "update",
-     "submit"
-    ],
-    "ess.payslip": [
-     "read",
-     "export"
     ],
     "em.employee": [
      "read",
@@ -2976,6 +2946,11 @@
     "em.report": [
      "read",
      "export"
+    ],
+    "ess.service": [
+     "read",
+     "create",
+     "update"
     ]
    }
   },
@@ -3117,18 +3092,6 @@
      "read",
      "export"
     ],
-    "pm.leaveType": [
-     "read",
-     "export"
-    ],
-    "pm.permitType": [
-     "read",
-     "export"
-    ],
-    "pm.reimbursementType": [
-     "read",
-     "export"
-    ],
     "pm.holiday": [
      "read",
      "export"
@@ -3261,21 +3224,6 @@
     "ess.profile": [
      "read",
      "update"
-    ],
-    "ess.leave": [
-     "read",
-     "create",
-     "update",
-     "submit"
-    ],
-    "ess.claim": [
-     "read",
-     "create",
-     "update",
-     "submit"
-    ],
-    "ess.payslip": [
-     "read"
     ],
     "pm.systemParameter": [
      "read",
@@ -3401,6 +3349,11 @@
     "phone.request": [
      "read",
      "create"
+    ],
+    "ess.service": [
+     "read",
+     "create",
+     "update"
     ]
    }
   },
@@ -3509,15 +3462,6 @@
     "pm.fleet": [
      "read"
     ],
-    "pm.leaveType": [
-     "read"
-    ],
-    "pm.permitType": [
-     "read"
-    ],
-    "pm.reimbursementType": [
-     "read"
-    ],
     "pm.holiday": [
      "read"
     ],
@@ -3596,23 +3540,6 @@
     "ess.profile": [
      "read",
      "update"
-    ],
-    "ess.leave": [
-     "read",
-     "create",
-     "update",
-     "own",
-     "submit"
-    ],
-    "ess.claim": [
-     "read",
-     "create",
-     "update",
-     "own",
-     "submit"
-    ],
-    "ess.payslip": [
-     "read"
     ],
     "pm.systemParameter": [
      "read"
@@ -3701,6 +3628,11 @@
     "phone.request": [
      "read",
      "create"
+    ],
+    "ess.service": [
+     "read",
+     "create",
+     "update"
     ]
    }
   }
