@@ -56,6 +56,17 @@ var ServiceAccounts = map[string]ServiceAccount{
 	"notify": {Subject: "00000000-0000-7000-8000-000000000e03", Username: "svc-notify", Name: "Notifikasi", Grants: catalog.Grants{
 		"pm.employee": {"read"},
 	}},
+	// calendar, mvisit and phone (Kalender Perusahaan, Buku Tamu, Phone Extension): relay their in-app notifications to
+	// the central Notification module (addressed to users), nothing else.
+	"calendar": {Subject: "00000000-0000-7000-8000-000000000e04", Username: "svc-calendar", Name: "Kalender Perusahaan", Grants: catalog.Grants{
+		"notify.send": {"create"},
+	}},
+	"mvisit": {Subject: "00000000-0000-7000-8000-000000000e05", Username: "svc-mvisit", Name: "Buku Tamu", Grants: catalog.Grants{
+		"notify.send": {"create"},
+	}},
+	"phone": {Subject: "00000000-0000-7000-8000-000000000e06", Username: "svc-phone", Name: "Phone Extension", Grants: catalog.Grants{
+		"notify.send": {"create"},
+	}},
 }
 
 // ServiceTokenTTL is how long a service token lasts (the service asks again when it runs out).
