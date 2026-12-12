@@ -64,6 +64,9 @@ func (s *Service) Provision(ctx context.Context, tenantID string) error {
 		if _, err := q.Exec(ctx, `INSERT INTO auth.security_policy (tenant_id) VALUES ($1) ON CONFLICT (tenant_id) DO NOTHING`, tenantID); err != nil {
 			return err
 		}
+		if err := s.seedConflicts(ctx, tenantID); err != nil {
+			return err
+		}
 		for _, p := range []struct {
 			code, name, description, prefix string
 			digits                          int

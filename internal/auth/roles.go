@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"strings"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -247,6 +248,9 @@ func (s *Service) SetPermissions(ctx context.Context, code string, body record.V
 		if x.Code == "admin" {
 			return apperr.Conflict("LOCKED", "Hak akses Admin tidak dapat diubah.")
 		}
+		if both := s.roleItself(ctx, me.TenantID, checked); len(both) > 0 {
+			return apperr.Conflict("GRANT_CONFLICT", fmt.Sprintf("Peran %s akan memegang hak yang bertentangan: %s. Pisahkan ke dua peran untuk orang yang berbeda.", x.Name, strings.Join(both, "; ")))
+		}
 		if _, err := s.DB.Q(ctx).Exec(ctx, `DELETE FROM auth.role_grant WHERE role_id = $1`, x.ID); err != nil {
 			return err
 		}
@@ -257,6 +261,15 @@ func (s *Service) SetPermissions(ctx context.Context, code string, body record.V
 		}
 		if _, err := s.DB.Q(ctx).Exec(ctx, `UPDATE auth.role SET updated_at = now(), updated_by = $2, version = version + 1 WHERE id = $1`, x.ID, me.UserID); err != nil {
 			return err
+		}
+		holders, err := s.roleHolders(ctx, x.ID)
+		if err != nil {
+			return err
+		}
+		if len(holders) > 0 {
+			if err := s.refuseConflicts(ctx, me.TenantID, holders); err != nil {
+				return err
+			}
 		}
 		if x, err = s.role(ctx, me.TenantID, code, false); err != nil {
 			return err

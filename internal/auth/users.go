@@ -658,6 +658,9 @@ func (s *Service) SaveUser(ctx context.Context, id string, body record.Values) (
 				}
 			}
 		}
+		if err := s.refuseConflicts(ctx, me.TenantID, []string{id}); err != nil {
+			return err
+		}
 		if !shared || stored == nil && !reuse {
 			if err := s.setLink(ctx, identityID, in.IdentityIssuer, in.ExternalSub, me.UserID); err != nil {
 				return err

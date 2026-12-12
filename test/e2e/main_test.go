@@ -193,6 +193,7 @@ func reset() {
 		`DELETE FROM auth.role WHERE NOT is_system OR tenant_id <> '` + auth.DefaultTenantID + `'`,
 		`UPDATE auth.role SET is_active = true, updated_at = NULL, updated_by = NULL, version = 1`,
 		`DELETE FROM auth.code_prefix WHERE tenant_id <> '` + auth.DefaultTenantID + `'`,
+		`DELETE FROM auth.grant_conflict WHERE tenant_id <> '` + auth.DefaultTenantID + `' OR code NOT IN ('KH001', 'KH002')`,
 		`DELETE FROM auth.security_policy WHERE tenant_id <> '` + auth.DefaultTenantID + `'`,
 		`DELETE FROM auth.tenant WHERE id <> '` + auth.DefaultTenantID + `'`,
 		`UPDATE auth.tenant SET is_active = true, version = 1, updated_at = NULL, updated_by = NULL`,

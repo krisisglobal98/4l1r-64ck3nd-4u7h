@@ -380,6 +380,25 @@ func (s *Service) Routes(mux *http.ServeMux) {
 	h("DELETE /roles/{code}", func(w http.ResponseWriter, r *http.Request) (any, int, error) {
 		return none(s.DeleteRole(r.Context(), r.PathValue("code")))
 	})
+	h("GET /grant-conflicts", func(w http.ResponseWriter, r *http.Request) (any, int, error) { return ok(s.ListConflicts(r.Context())) })
+	h("POST /grant-conflicts", func(w http.ResponseWriter, r *http.Request) (any, int, error) {
+		b, err := body(r)
+		if err != nil {
+			return nil, 0, err
+		}
+		x, err := s.SaveConflict(r.Context(), "", b)
+		return x, http.StatusCreated, err
+	})
+	h("PUT /grant-conflicts/{id}", func(w http.ResponseWriter, r *http.Request) (any, int, error) {
+		b, err := body(r)
+		if err != nil {
+			return nil, 0, err
+		}
+		return ok(s.SaveConflict(r.Context(), r.PathValue("id"), b))
+	})
+	h("DELETE /grant-conflicts/{id}", func(w http.ResponseWriter, r *http.Request) (any, int, error) {
+		return nil, http.StatusNoContent, s.DeleteConflict(r.Context(), r.PathValue("id"))
+	})
 	h("GET /roles/{code}/permissions", func(w http.ResponseWriter, r *http.Request) (any, int, error) {
 		return ok(s.GetPermissions(r.Context(), r.PathValue("code")))
 	})
