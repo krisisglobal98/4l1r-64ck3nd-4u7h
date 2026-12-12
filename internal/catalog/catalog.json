@@ -333,6 +333,97 @@
      ]
     },
     {
+     "id": "pm.coaTemplate",
+     "name": "Template COA",
+     "description": "Bagan akun standar per grup atau jenis usaha (global, dikelola admin platform)",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "pm.coaTemplateAccount",
+     "name": "Akun Template COA",
+     "description": "Akun-akun sebuah Template COA: nomor, tipe, induk, akun kontrol, dan akun rinci yang boleh ditambah perusahaan",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "pm.legalEntity",
+     "name": "Badan Hukum",
+     "description": "PT pemilik buku: unit Perusahaan, NPWP, mata uang fungsional, tahun fiskal, standar pelaporan, tanggal mulai buku",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "pm.taxRegistration",
+     "name": "Tempat Kegiatan Usaha",
+     "description": "Kantor pusat dan cabang badan hukum: NPWP pusat dan NITKU cabang",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "pm.dimension",
+     "name": "Dimensi",
+     "description": "Dimensi analitik baris jurnal: Cost Center, Profit Center, Proyek, dan dimensi sendiri (mis. Estate, Afdeling, Blok)",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "pm.dimensionValue",
+     "name": "Nilai Dimensi",
+     "description": "Nilai tiap dimensi dengan induk dan atributnya (mis. Blok C-12, status TBM)",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "pm.accountDetermination",
+     "name": "Penentuan Akun",
+     "description": "Akun tujuan setiap peran peristiwa akuntansi dari modul (piutang, pendapatan, PPN, bank, ...)",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
      "id": "pm.currency",
      "name": "Mata Uang",
      "description": "Mata uang transaksi dengan kode ISO 4217. Kurs dicatat di master Kurs.",
@@ -1508,6 +1599,76 @@
      "actions": [
       "read",
       "create"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "accounting",
+   "name": "Akunting & Finance",
+   "menus": [
+    {
+     "id": "acct.journal",
+     "name": "Jurnal",
+     "description": "Jurnal umum, berulang, akrual, dan balik; Approve memeriksa, Posting membukukan ke buku besar",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "submit",
+      "approve",
+      "reject",
+      "post",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "acct.report",
+     "name": "Laporan Keuangan",
+     "description": "Buku besar, neraca saldo, neraca, dan laba rugi dengan telusur sampai dokumen sumber",
+     "actions": [
+      "read",
+      "export"
+     ]
+    },
+    {
+     "id": "acct.period",
+     "name": "Periode & Tutup Buku",
+     "description": "Status periode per area dan checklist; Ubah = soft close dan tutup, Approve = buka ulang",
+     "actions": [
+      "read",
+      "update",
+      "approve"
+     ]
+    },
+    {
+     "id": "acct.openingBalance",
+     "name": "Saldo Awal",
+     "description": "Saldo awal buku per tanggal mulai, dari Excel",
+     "actions": [
+      "read",
+      "upload",
+      "post"
+     ]
+    },
+    {
+     "id": "acct.exception",
+     "name": "Antrean Integrasi",
+     "description": "Peristiwa modul yang belum terjurnal dan kontrol kelengkapan; Ubah = proses ulang",
+     "actions": [
+      "read",
+      "update"
+     ]
+    },
+    {
+     "id": "acct.audit",
+     "name": "Jejak Audit",
+     "description": "Posting, jurnal balik, buka dan tutup periode, proses ulang antrean",
+     "actions": [
+      "read",
+      "export"
      ]
     }
    ]

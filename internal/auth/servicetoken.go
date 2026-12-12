@@ -67,6 +67,22 @@ var ServiceAccounts = map[string]ServiceAccount{
 	"phone": {Subject: "00000000-0000-7000-8000-000000000e06", Username: "svc-phone", Name: "Phone Extension", Grants: catalog.Grants{
 		"notify.send": {"create"},
 	}},
+	// acct, Accounting (ALIR_ACCOUNTING_SERVICE): reads the masters its books rest on (Bagan Akun, Badan Hukum, Tempat
+	// Kegiatan Usaha, Dimensi, Penentuan Akun, Jenis Pajak, Rekening Bank, Kode Biaya, Kurs, Unit Organisasi), the number
+	// patterns and parameters; marks a legal entity's books as open; asks the source modules for their completeness
+	// summary (ff.accountingSummary, a menu no role can hold); sends notifications.
+	"acct": {Subject: "00000000-0000-7000-8000-000000000e07", Username: "svc-acct", Name: "Accounting", Grants: catalog.Grants{
+		"pm.account": {"read"}, "pm.legalEntity": {"read", "update"}, "pm.taxRegistration": {"read"}, "pm.dimension": {"read"},
+		"pm.dimensionValue": {"read"}, "pm.accountDetermination": {"read"}, "pm.taxType": {"read"}, "pm.companyBankAccount": {"read"},
+		"pm.chargeCode": {"read"}, "pm.exchangeRate": {"read"}, "pm.currency": {"read"}, "pm.orgUnit": {"read"}, "pm.orgLevel": {"read"},
+		"pm.numbering": {"read"}, "pm.systemParameter": {"read"}, "pm.businessPartner": {"read"},
+		"ff.accountingSummary": {"read"}, "notify.send": {"create"},
+	}},
+	// ff, Freight Forwarding (ALIR_FF_SERVICE): hands its final documents to Accounting as accounting events
+	// (acct.event, a menu no role can hold), in the background where there is no caller.
+	"ff": {Subject: "00000000-0000-7000-8000-000000000e08", Username: "svc-ff", Name: "Freight Forwarding", Grants: catalog.Grants{
+		"acct.event": {"create"},
+	}},
 }
 
 // ServiceTokenTTL is how long a service token lasts (the service asks again when it runs out).
