@@ -49,7 +49,7 @@ var ServiceAccounts = map[string]ServiceAccount{
 		"pm.employee": {"read"}, "pm.orgUnit": {"read"}, "pm.orgLevel": {"read"}, "pm.position": {"read"}, "pm.jabatan": {"read"},
 		"pm.employmentStatus": {"read"}, "pm.workLocation": {"read"}, "pm.employeeDocumentType": {"read"},
 		"pm.employeeServiceType": {"read"}, "pm.employeeServiceTeam": {"read"}, "pm.delegation": {"read"}, "pm.numbering": {"read"},
-		"pm.holiday": {"read"}, "pm.workCalendar": {"read"}, "pm.companyProfile": {"read"},
+		"pm.holiday": {"read"}, "pm.workCalendar": {"read"},
 		"em.essLink": {"read"}, "notify.send": {"create"},
 	}},
 	// notify, the central Notification module (ALIR_NOTIFY_SERVICE): reads Karyawan for the email address of a recipient.
@@ -74,7 +74,7 @@ var ServiceAccounts = map[string]ServiceAccount{
 	"acct": {Subject: "00000000-0000-7000-8000-000000000e07", Username: "svc-acct", Name: "Accounting", Grants: catalog.Grants{
 		"pm.account": {"read"}, "pm.legalEntity": {"read", "update"}, "pm.taxRegistration": {"read"}, "pm.dimension": {"read"},
 		"pm.dimensionValue": {"read"}, "pm.accountDetermination": {"read"}, "pm.taxType": {"read"}, "pm.companyBankAccount": {"read"},
-		"pm.chargeCode": {"read"}, "pm.exchangeRate": {"read"}, "pm.currency": {"read"}, "pm.orgUnit": {"read"}, "pm.orgLevel": {"read"},
+		"pm.charge": {"read"}, "pm.exchangeRate": {"read"}, "pm.currency": {"read"}, "pm.orgUnit": {"read"}, "pm.orgLevel": {"read"},
 		"pm.numbering": {"read"}, "pm.systemParameter": {"read"}, "pm.businessPartner": {"read"},
 		"ff.accountingSummary": {"read"}, "notify.send": {"create"},
 	}},
