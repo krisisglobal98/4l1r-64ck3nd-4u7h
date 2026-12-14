@@ -16,10 +16,11 @@ import (
 
 // Konflik Hak: pairs of menu actions one account must never hold together (segregation of duties, Accounting K13).
 
-// DefaultConflicts are the pairs every company starts with (also seeded by migration 000027).
+// DefaultConflicts are the pairs every company starts with (also seeded by migrations 000027 and 000028).
 var DefaultConflicts = []struct{ Code, Name, Description, MenuA, ActionA, MenuB, ActionB string }{
 	{"KH001", "Membuat dan menyetujui jurnal", "Pembuat jurnal tidak memegang hak menyetujui jurnal (maker-checker).", "acct.journal", "create", "acct.journal", "approve"},
 	{"KH002", "Menyetujui jurnal dan membuka ulang periode", "Penyetuju jurnal tidak dapat membuka ulang periode yang sudah ditutup.", "acct.journal", "approve", "acct.period", "approve"},
+	{"KH003", "Membuat dan menyetujui kas & bank", "Pembuat Kas Masuk, Kas Keluar, atau Transfer tidak memegang hak menyetujuinya.", "acct.cash", "create", "acct.cash", "approve"},
 }
 
 // GrantConflict is a pair.

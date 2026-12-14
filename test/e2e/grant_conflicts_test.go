@@ -32,6 +32,16 @@ func TestGrantConflicts(t *testing.T) {
 		}
 	})
 
+	t.Run("GC02b cash documents: the maker does not approve (KH003)", func(t *testing.T) {
+		code := must(t, a.do(t, "POST", "/roles", map[string]any{"name": "Kasir Serba Bisa"}), 201).str("code")
+		x := a.do(t, "PUT", "/roles/"+code+"/permissions", map[string]any{"grants": map[string]any{"acct.cash": []string{"read", "create", "approve"}}})
+		if x.Status != 409 || x.str("code") != "GRANT_CONFLICT" || !strings.Contains(x.str("message"), "kas & bank") {
+			t.Errorf("cash role %d %s", x.Status, x.Raw)
+		}
+		must(t, a.do(t, "PUT", "/roles/"+code+"/permissions", map[string]any{"grants": map[string]any{"acct.cash": []string{"read", "create", "submit"},
+			"acct.bankStatement": []string{"read", "upload"}, "acct.reconciliation": []string{"read", "update"}}}), 200)
+	})
+
 	t.Run("GC03 two roles that together hold both sides cannot meet in one account", func(t *testing.T) {
 		maker := must(t, a.do(t, "POST", "/roles", map[string]any{"name": "Pembuat Jurnal"}), 201).str("code")
 		must(t, a.do(t, "PUT", "/roles/"+maker+"/permissions", map[string]any{"grants": map[string]any{"acct.journal": []string{"read", "create", "submit"}}}), 200)

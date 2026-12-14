@@ -75,7 +75,7 @@ var ServiceAccounts = map[string]ServiceAccount{
 		"pm.account": {"read"}, "pm.legalEntity": {"read", "update"}, "pm.taxRegistration": {"read"}, "pm.dimension": {"read"},
 		"pm.dimensionValue": {"read"}, "pm.accountDetermination": {"read"}, "pm.taxType": {"read"}, "pm.companyBankAccount": {"read"},
 		"pm.charge": {"read"}, "pm.exchangeRate": {"read"}, "pm.currency": {"read"}, "pm.orgUnit": {"read"}, "pm.orgLevel": {"read"},
-		"pm.numbering": {"read"}, "pm.systemParameter": {"read"}, "pm.businessPartner": {"read"},
+		"pm.numbering": {"read"}, "pm.systemParameter": {"read"}, "pm.businessPartner": {"read"}, "pm.bankStatementProfile": {"read"},
 		"ff.accountingSummary": {"read"}, "notify.send": {"create"},
 	}},
 	// ff, Freight Forwarding (ALIR_FF_SERVICE): hands its final documents to Accounting as accounting events

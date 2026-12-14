@@ -424,6 +424,19 @@
      ]
     },
     {
+     "id": "pm.bankStatementProfile",
+     "name": "Profil Mutasi Bank",
+     "description": "Cara membaca file mutasi bank (CSV, Excel, MT940) untuk rekonsiliasi di Akunting; draf BRI disiapkan",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
      "id": "pm.currency",
      "name": "Mata Uang",
      "description": "Mata uang transaksi dengan kode ISO 4217. Kurs dicatat di master Kurs.",
@@ -1622,6 +1635,43 @@
       "post",
       "export",
       "upload"
+     ]
+    },
+    {
+     "id": "acct.cash",
+     "name": "Kas & Bank",
+     "description": "Kas Masuk, Kas Keluar, dan Transfer antar rekening/kas kecil; Approve memeriksa, Posting membukukan",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "submit",
+      "approve",
+      "reject",
+      "post",
+      "export"
+     ]
+    },
+    {
+     "id": "acct.bankStatement",
+     "name": "Mutasi Bank",
+     "description": "Impor file mutasi rekening menurut Profil Mutasi Bank",
+     "actions": [
+      "read",
+      "upload",
+      "delete"
+     ]
+    },
+    {
+     "id": "acct.reconciliation",
+     "name": "Rekonsiliasi Bank",
+     "description": "Mencocokkan mutasi bank dengan buku besar; Approve menutup rekonsiliasi periode",
+     "actions": [
+      "read",
+      "update",
+      "approve",
+      "export"
      ]
     },
     {
