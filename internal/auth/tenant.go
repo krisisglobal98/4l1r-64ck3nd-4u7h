@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"net/http"
 	"regexp"
+	"slices"
 	"strings"
 	"time"
 
@@ -155,15 +156,17 @@ func isUnique(err error, constraint string) bool {
 
 // Tenant is a company as the platform page reads it.
 type Tenant struct {
-	ID          string     `json:"id"`
-	Code        string     `json:"code"`
-	Name        string     `json:"name"`
-	Description *string    `json:"description"`
-	Active      bool       `json:"active"`
-	Members     int        `json:"members"`
-	CreatedAt   time.Time  `json:"createdAt"`
-	UpdatedAt   *time.Time `json:"updatedAt"`
-	Version     int        `json:"version"`
+	ID          string  `json:"id"`
+	Code        string  `json:"code"`
+	Name        string  `json:"name"`
+	Description *string `json:"description"`
+	Active      bool    `json:"active"`
+	Members     int     `json:"members"`
+	// Modules the company uses (nil: every module); Authentication is always among them.
+	Modules   []string   `json:"modules"`
+	CreatedAt time.Time  `json:"createdAt"`
+	UpdatedAt *time.Time `json:"updatedAt"`
+	Version   int        `json:"version"`
 }
 
 func requirePlatform(ctx context.Context) (*Actor, error) {
@@ -181,11 +184,11 @@ func requirePlatform(ctx context.Context) (*Actor, error) {
 }
 
 const tenantSelect = `SELECT t.id, t.code, t.name, t.description, t.is_active, (SELECT count(*) FROM auth.membership m WHERE m.tenant_id = t.id AND NOT m.is_deleted),
-	t.created_at, t.updated_at, t.version FROM auth.tenant t`
+	t.modules, t.created_at, t.updated_at, t.version FROM auth.tenant t`
 
 func scanTenant(row pgx.Row) (Tenant, error) {
 	var t Tenant
-	err := row.Scan(&t.ID, &t.Code, &t.Name, &t.Description, &t.Active, &t.Members, &t.CreatedAt, &t.UpdatedAt, &t.Version)
+	err := row.Scan(&t.ID, &t.Code, &t.Name, &t.Description, &t.Active, &t.Members, &t.Modules, &t.CreatedAt, &t.UpdatedAt, &t.Version)
 	t.CreatedAt, t.UpdatedAt = t.CreatedAt.UTC(), utc(t.UpdatedAt)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return t, apperr.NotFound()
@@ -341,14 +344,18 @@ func (s *Service) UpdateTenant(ctx context.Context, id string, body record.Value
 		name := record.RequiredText(body, "name", "Nama perusahaan", record.MaxName, &p)
 		desc := record.OptionalText(body, "description", "Deskripsi", record.MaxDescription, &p)
 		active := record.Bool(body, "active", "Status aktif", true, &p)
+		modules := stored.Modules
+		if raw, ok := body["modules"]; ok {
+			modules = parseTenantModules(raw, &p)
+		}
 		if !active && id == me.TenantID {
 			p.Add("active", "Perusahaan yang sedang Anda pakai tidak dapat dinonaktifkan; pindah ke perusahaan lain dulu.")
 		}
 		if len(p) > 0 {
 			return apperr.Validation(p)
 		}
-		if _, err := s.DB.Q(ctx).Exec(ctx, `UPDATE auth.tenant SET name = $2, description = $3, is_active = $4, updated_at = now(), updated_by = $5,
-			version = version + 1 WHERE id = $1`, id, name, desc, active, me.UserID); err != nil {
+		if _, err := s.DB.Q(ctx).Exec(ctx, `UPDATE auth.tenant SET name = $2, description = $3, is_active = $4, modules = $6, updated_at = now(), updated_by = $5,
+			version = version + 1 WHERE id = $1`, id, name, desc, active, me.UserID, modules); err != nil {
 			return err
 		}
 		if !active {
@@ -357,6 +364,13 @@ func (s *Service) UpdateTenant(ctx context.Context, id string, body record.Value
 			}
 		}
 		detail := "Data perusahaan diubah"
+		if !slices.Equal(stored.Modules, modules) {
+			if modules == nil {
+				detail = "Modul perusahaan: semua modul"
+			} else {
+				detail = "Modul perusahaan: " + strings.Join(modules, ", ")
+			}
+		}
 		if stored.Active != active {
 			detail = map[bool]string{true: "Perusahaan diaktifkan", false: "Perusahaan dinonaktifkan; sesinya diakhiri"}[active]
 		}
@@ -365,4 +379,31 @@ func (s *Service) UpdateTenant(ctx context.Context, id string, body record.Value
 		return err
 	})
 	return out, err
+}
+
+// parseTenantModules reads the modules of a company: null (every module) or a list of catalog modules; Authentication
+// is always added (its administrators manage members and roles).
+func parseTenantModules(raw any, p *record.Problems) []string {
+	if raw == nil {
+		return nil
+	}
+	list, ok := raw.([]any)
+	if !ok {
+		p.Add("modules", "Modul berupa daftar kode modul, atau kosong untuk semua modul.")
+		return nil
+	}
+	known := catalog.ModuleIDs()
+	out := []string{"authentication"}
+	for _, x := range list {
+		id, isStr := x.(string)
+		if !isStr || !slices.Contains(known, id) {
+			p.Add("modules", fmt.Sprintf("Modul %v tidak dikenal.", x))
+			return nil
+		}
+		if !slices.Contains(out, id) {
+			out = append(out, id)
+		}
+	}
+	slices.SortFunc(out, func(a, b string) int { return slices.Index(known, a) - slices.Index(known, b) })
+	return out
 }

@@ -128,7 +128,10 @@ type Access struct {
 	Grants      catalog.Grants `json:"grants"`
 	Unit        *string        `json:"unit"`
 	UnitModules []string       `json:"unitModules"`
-	Full        bool           `json:"full"`
+	// TenantModules: the modules the company uses (nil: every module); nothing outside them is open, not even to
+	// its Admin.
+	TenantModules []string `json:"tenantModules"`
+	Full          bool     `json:"full"`
 }
 
 // May says whether the access allows action on menu. Full access leaves the explicit menus out.
@@ -165,13 +168,31 @@ func (s *Service) access(ctx context.Context, u *userRow) (Access, error) {
 			granted[menu] = catalog.Order(menu, acts)
 		}
 	}
+	var tenantModules []string
+	if err := s.DB.Q(ctx).QueryRow(ctx, `SELECT modules FROM auth.tenant WHERE id = $1`, u.TenantID).Scan(&tenantModules); err != nil && !errors.Is(err, pgx.ErrNoRows) {
+		return Access{}, err
+	}
+	inTenant := func(module string) bool { return tenantModules == nil || slices.Contains(tenantModules, module) }
 	if u.isAdmin() {
-		// Everything, but an explicit menu only when one of the member's roles grants it.
+		// Everything the company uses, but an explicit menu only when one of the member's roles grants it.
 		g := catalog.Full()
 		for menu, acts := range catalog.ExplicitOnly(granted) {
 			g[menu] = acts
 		}
-		return Access{Role: "admin", Roles: u.roleCodes(), Modules: catalog.ModuleIDs(), Grants: g, Full: true}, nil
+		mods := catalog.ModuleIDs()
+		if tenantModules != nil {
+			mods = []string{}
+			for _, m := range catalog.Modules() {
+				if inTenant(m.ID) {
+					mods = append(mods, m.ID)
+					continue
+				}
+				for _, menu := range m.Menus {
+					delete(g, menu.ID)
+				}
+			}
+		}
+		return Access{Role: "admin", Roles: u.roleCodes(), Modules: mods, Grants: g, TenantModules: tenantModules, Full: true}, nil
 	}
 	var unit *string
 	var all = true
@@ -189,12 +210,12 @@ func (s *Service) access(ctx context.Context, u *userRow) (Access, error) {
 			}
 		}
 	}
-	out := Access{Role: u.RoleCode, Roles: u.roleCodes(), Modules: []string{}, Grants: catalog.Grants{}, Unit: unit}
+	out := Access{Role: u.RoleCode, Roles: u.roleCodes(), Modules: []string{}, Grants: catalog.Grants{}, Unit: unit, TenantModules: tenantModules}
 	if !all {
 		out.UnitModules = unitModules
 	}
 	for _, m := range catalog.Modules() {
-		if !all && !slices.Contains(unitModules, m.ID) {
+		if !all && !slices.Contains(unitModules, m.ID) || !inTenant(m.ID) {
 			continue
 		}
 		reads := false
