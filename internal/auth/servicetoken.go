@@ -80,6 +80,11 @@ var ServiceAccounts = map[string]ServiceAccount{
 	}},
 	// ff, Freight Forwarding (ALIR_FF_SERVICE): hands its final documents to Accounting as accounting events
 	// (acct.event, a menu no role can hold), in the background where there is no caller.
+	// knowledge, e-Knowledge (ALIR_KNOWLEDGE_SERVICE): tells readers of a new guide or a guide they must read
+	// (notify.send); it learns who those readers are through POST /internal/audience (AudienceReaders).
+	"knowledge": {Subject: "00000000-0000-7000-8000-000000000e09", Username: "svc-knowledge", Name: "e-Knowledge", Grants: catalog.Grants{
+		"notify.send": {"create"},
+	}},
 	"ff": {Subject: "00000000-0000-7000-8000-000000000e08", Username: "svc-ff", Name: "Freight Forwarding", Grants: catalog.Grants{
 		"acct.event": {"create"},
 	}},

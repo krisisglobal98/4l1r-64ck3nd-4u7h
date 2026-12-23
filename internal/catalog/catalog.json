@@ -1095,6 +1095,19 @@
      ]
     },
     {
+     "id": "pm.knowledgeCategory",
+     "name": "Kategori Pengetahuan",
+     "description": "Pengelompokan isi Pusat Bantuan: FAQ, panduan pengguna, SOP, kebijakan, dan materi pelatihan.",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
      "id": "pm.building",
      "name": "Gedung & Kantor",
      "description": "Gedung atau kantor perusahaan di sebuah kota, dengan zona waktunya; tempat ruang rapat berada.",
@@ -1870,6 +1883,29 @@
      "actions": [
       "read",
       "export"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e-knowledge",
+   "name": "e-Knowledge",
+   "menus": [
+    {
+     "id": "knowledge.content",
+     "name": "Kelola Konten",
+     "description": "Menulis dokumen PDF dan FAQ Pusat Bantuan serta memilih perusahaan yang melihatnya; Approve = menerbitkan isi yang dibuat orang lain",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "submit",
+      "approve",
+      "reject",
+      "unapprove",
+      "export",
+      "upload"
      ]
     }
    ]
@@ -2816,6 +2852,26 @@
     "em.serviceReport": [
      "read",
      "export"
+    ],
+    "pm.knowledgeCategory": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "knowledge.content": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "submit",
+     "approve",
+     "reject",
+     "unapprove",
+     "export",
+     "upload"
     ]
    }
   },

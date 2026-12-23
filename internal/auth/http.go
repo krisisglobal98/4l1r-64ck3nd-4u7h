@@ -87,6 +87,15 @@ func (s *Service) Routes(mux *http.ServeMux) {
 		return ok(s.ServiceToken(r.Context(), r.Header.Get("X-Service-Secret"), b))
 	})
 
+	// The people of companies, for a service that tells them something (e-Knowledge: a new guide).
+	h("POST /internal/audience", func(w http.ResponseWriter, r *http.Request) (any, int, error) {
+		b, err := body(r)
+		if err != nil {
+			return nil, 0, err
+		}
+		return ok(s.Audience(r.Context(), r.Header.Get("X-Service-Secret"), b))
+	})
+
 	/* Sign-in */
 	h("GET /auth/login-options", func(w http.ResponseWriter, r *http.Request) (any, int, error) {
 		return ok(s.LoginOptions(r.Context(), tenantKey(r)))
