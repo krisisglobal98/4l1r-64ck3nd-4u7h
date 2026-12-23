@@ -1108,6 +1108,58 @@
      ]
     },
     {
+     "id": "pm.ticketCategory",
+     "name": "Kategori Tiket",
+     "description": "Kategori dan subkategori tiket bantuan: jenis, persetujuan, target SLA pengganti, isian tambahan, modul ALIR terkait",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "pm.ticketPriority",
+     "name": "Prioritas & SLA",
+     "description": "Prioritas tiket dengan target tanggap dan selesai, peringatan, eskalasi, dan matriks dampak × urgensi",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "pm.ticketTeam",
+     "name": "Tim Penanganan",
+     "description": "Tim agen per kategori dan lokasi kerja, tim pusat, koordinator, dan unit kalender kerja SLA",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "pm.ticketResolution",
+     "name": "Kode Penyelesaian",
+     "description": "Cara tiket berakhir, dipakai laporan akar masalah",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
      "id": "pm.building",
      "name": "Gedung & Kantor",
      "description": "Gedung atau kantor perusahaan di sebuah kota, dengan zona waktunya; tempat ruang rapat berada.",
@@ -1906,6 +1958,33 @@
       "unapprove",
       "export",
       "upload"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ticket-support",
+   "name": "Ticket Support",
+   "menus": [
+    {
+     "id": "ticket.desk",
+     "name": "Antrean Tim",
+     "description": "Agen anggota Tim Penanganan: antrean timnya, mengambil, membalas, catatan internal, menyelesaikan, membuat tiket atas nama orang lain; koordinator tim juga menugaskan dan memindahkan. Membuat dan memantau tiket sendiri tidak perlu hak ini",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "ticket.report",
+     "name": "Laporan Layanan",
+     "description": "Semua tim: SLA, backlog, dan kepuasan pelapor",
+     "actions": [
+      "read",
+      "export"
      ]
     }
    ]
@@ -2872,6 +2951,49 @@
      "unapprove",
      "export",
      "upload"
+    ],
+    "pm.ticketCategory": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.ticketPriority": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.ticketTeam": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.ticketResolution": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "ticket.desk": [
+     "read",
+     "create",
+     "update",
+     "export",
+     "upload"
+    ],
+    "ticket.report": [
+     "read",
+     "export"
     ]
    }
   },

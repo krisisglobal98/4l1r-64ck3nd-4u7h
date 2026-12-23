@@ -88,6 +88,14 @@ var ServiceAccounts = map[string]ServiceAccount{
 	"ff": {Subject: "00000000-0000-7000-8000-000000000e08", Username: "svc-ff", Name: "Freight Forwarding", Grants: catalog.Grants{
 		"acct.event": {"create"},
 	}},
+	// ticketsupport, Ticket Support (ALIR_TICKETSUPPORT_SERVICE): reads its masters (categories, priorities, teams,
+	// resolution codes), Karyawan, the organisation, the working days, the number pattern and parameters; sends the
+	// module's notifications through the central Notification module.
+	"ticketsupport": {Subject: "00000000-0000-7000-8000-000000000e0a", Username: "svc-ticketsupport", Name: "Ticket Support", Grants: catalog.Grants{
+		"pm.ticketCategory": {"read"}, "pm.ticketPriority": {"read"}, "pm.ticketTeam": {"read"}, "pm.ticketResolution": {"read"},
+		"pm.employee": {"read"}, "pm.orgUnit": {"read"}, "pm.workLocation": {"read"}, "pm.workCalendar": {"read"}, "pm.holiday": {"read"},
+		"pm.numbering": {"read"}, "pm.systemParameter": {"read"}, "notify.send": {"create"},
+	}},
 }
 
 // ServiceTokenTTL is how long a service token lasts (the service asks again when it runs out).
