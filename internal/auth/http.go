@@ -349,6 +349,13 @@ func (s *Service) Routes(mux *http.ServeMux) {
 	h("DELETE /users/{id}", func(w http.ResponseWriter, r *http.Request) (any, int, error) {
 		return none(s.DeleteUser(r.Context(), r.PathValue("id")))
 	})
+	h("POST /users/legacy-passwords", func(w http.ResponseWriter, r *http.Request) (any, int, error) {
+		b, err := body(r)
+		if err != nil {
+			return nil, 0, err
+		}
+		return ok(s.LegacyPasswords(r.Context(), r, b))
+	})
 	h("POST /users/{id}/unlock", func(w http.ResponseWriter, r *http.Request) (any, int, error) {
 		return ok(s.Unlock(r.Context(), r.PathValue("id")))
 	})

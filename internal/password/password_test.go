@@ -35,3 +35,34 @@ func TestRules(t *testing.T) {
 		}
 	}
 }
+
+// Vectors made with Python's hashlib (sha1(salt + password.encode("utf-16le"))), independent of the Go code.
+func TestLegacyASPNetSHA1(t *testing.T) {
+	for _, c := range []struct{ pw, salt, sum string }{
+		{"Rahasia#123", "plUpCVaqbWQcLZ+pg6bSeg==", "qM26OWZcWkNhdb3I8x4dJtFPvfo="},
+		{"pässwörd€", "wJXV0STLjuuweqIwI81FDg==", "9DmYhaIFQSmvcA/r1XTJiLy666c="},
+		{"12345678", "avOLc45Ot/rfDwEtSSrQMw==", "mE+hlKVM6LfUCIs2BHlL1nV5dUU="},
+	} {
+		h, err := Legacy(c.salt, c.sum)
+		if err != nil || !IsLegacy(h) {
+			t.Fatalf("legacy hash of %q: %v %q", c.pw, err, h)
+		}
+		if ok, err := Verify(c.pw, h); !ok || err != nil {
+			t.Errorf("the right password %q was refused: %v", c.pw, err)
+		}
+		if ok, _ := Verify(c.pw+"x", h); ok {
+			t.Errorf("a wrong password was accepted for %q", c.pw)
+		}
+		if ok, _ := Verify(strings.ToUpper(c.pw), h); ok && strings.ToUpper(c.pw) != c.pw {
+			t.Errorf("case must matter for %q", c.pw)
+		}
+	}
+	for _, bad := range [][2]string{{"", ""}, {"abc", "def"}, {"plUpCVaqbWQcLZ+pg6bSeg==", "AAAA"}, {"AAAA", "qM26OWZcWkNhdb3I8x4dJtFPvfo="}} {
+		if _, err := Legacy(bad[0], bad[1]); err == nil {
+			t.Errorf("accepted malformed legacy values %v", bad)
+		}
+	}
+	if _, err := Verify("x", "$aspnet-sha1$broken"); err == nil {
+		t.Error("a broken legacy hash must be an error, not a mismatch that looks like a wrong password")
+	}
+}

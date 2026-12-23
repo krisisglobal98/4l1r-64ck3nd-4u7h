@@ -33,6 +33,8 @@ type SessionUser struct {
 	Name       string `json:"name"`
 	Role       string `json:"role"`
 	IdentityID string `json:"identityId"`
+	// HasEmail: the person has a sign-in email on file (the first sign-in asks for one when not).
+	HasEmail bool `json:"hasEmail"`
 }
 
 // TenantRef is a company as the sign-in answers name it.
@@ -555,7 +557,7 @@ func (s *Service) issue(ctx context.Context, u *userRow, sid string, now time.Ti
 	if err != nil {
 		return LoginResult{}, err
 	}
-	return LoginResult{Token: tok, ExpiresAt: time.Unix(exp.Unix(), 0).UTC(), User: SessionUser{u.ID, u.Username, u.Name, u.RoleCode, u.IdentityID},
+	return LoginResult{Token: tok, ExpiresAt: time.Unix(exp.Unix(), 0).UTC(), User: SessionUser{u.ID, u.Username, u.Name, u.RoleCode, u.IdentityID, u.Email != nil},
 		Access: acc, MustChangePassword: u.MustChange, Tenant: TenantRef{u.TenantID, u.TenantCode, u.TenantName}, Tenants: tenants,
 		PlatformAdmin: u.PlatformAdmin, MustEnrollMfa: u.mustEnroll()}, nil
 }
@@ -725,8 +727,27 @@ func (s *Service) ChangePassword(ctx context.Context, r *http.Request, body reco
 				return apperr.Validation([]apperr.Problem{{Field: "current", Message: "Password saat ini salah."}})
 			}
 		}
+		// A person with no email on file gives one with the first new password (it is how they reset it later or sign
+		// in by code); one who has an email keeps it here (it is changed in their profile).
+		var newEmail *string
+		if u.Email == nil {
+			var p record.Problems
+			newEmail = parseEmail(body, "email", &p)
+			carried := u.PasswordHash != nil && password.IsLegacy(*u.PasswordHash) // an account carried over from the old application
+			if newEmail == nil && !p.Has("email") && carried && u.MustChange != nil && *u.MustChange == "first" {
+				p.Add("email", "Isi email Anda; email dipakai untuk mengatur ulang password dan masuk dengan kode.")
+			}
+			if len(p) > 0 {
+				return apperr.Validation(p)
+			}
+		}
 		if err := s.setPassword(ctx, u.IdentityID, u.PasswordHash, next); err != nil {
 			return err
+		}
+		if newEmail != nil {
+			if _, err := s.DB.Q(ctx).Exec(ctx, `UPDATE auth.identity SET email = $2, email_verified_at = NULL WHERE id = $1`, u.IdentityID, *newEmail); err != nil {
+				return uniqueEmail(err)
+			}
 		}
 		// Every other session of the person, in every company, signs in again with the new password.
 		if _, err := s.DB.Q(ctx).Exec(ctx, `UPDATE auth.session SET revoked_at = now() WHERE identity_id = $1 AND id::text <> $2 AND revoked_at IS NULL`, u.IdentityID, a.SessionID); err != nil {
