@@ -62,6 +62,8 @@ var employees = struct {
 	{"id": "01a1f100-0000-7000-8000-000000000007", "code": "E007", "name": "Nama Asli", "nik": "102007", "email": nil, "active": true},
 	{"id": "01a1f100-0000-7000-8000-000000000008", "code": "E008", "name": "Rina Ganda", "nik": "102008", "email": "rina.ganda@contoh.co.id", "active": true},
 	{"id": "01a1f100-0000-7000-8000-000000000009", "code": "E009", "name": "Wulan Kalender", "nik": "102009", "email": nil, "active": true},
+	{"id": "01a1f100-0000-7000-8000-000000000010", "code": "E010", "name": "Manajer Layanan", "nik": "102010", "email": nil, "active": true},
+	{"id": "01a1f100-0000-7000-8000-000000000011", "code": "E011", "name": "Agen Biasa", "nik": "102011", "email": nil, "active": true},
 }}
 
 // setEmployeeActive switches an employee in the fake Portal Master and makes the service read it again.
@@ -147,7 +149,7 @@ func TestMain(m *testing.M) {
 	}
 	pm := fakePM()
 	cfg := config.Config{Issuer: "alir-auth", AccessTTL: 15 * time.Minute, CookieSecure: false, CookiePath: "/auth", AdminUsername: "admin", AdminPassword: adminPassword, PMURL: pm.URL, AppBaseURL: "http://alir.test", SSOCookiePath: "/oauth2",
-		ServiceSecrets: map[string]string{"em": testServiceSecret, "knowledge": testKnowledgeSecret}}
+		ServiceSecrets: map[string]string{"em": testServiceSecret, "knowledge": testKnowledgeSecret, "ticketsupport": testTicketSecret}}
 	svc = &auth.Service{DB: db, Keys: keys, Cfg: cfg, Codes: codeprefix.Postgres{DB: db}, Now: now,
 		Org: &auth.Org{PMURL: pm.URL, Keys: keys, Issuer: cfg.Issuer, Client: pm.Client()}}
 	if _, err := svc.Bootstrap(ctx); err != nil {
@@ -173,6 +175,9 @@ const testServiceSecret = "em-test-secret-0123456789abcdef0123456789"
 
 // testKnowledgeSecret is e-Knowledge's secret in the suite (POST /internal/audience).
 const testKnowledgeSecret = "knowledge-test-secret-0123456789abcdef012345"
+
+// testTicketSecret is Ticket Support's secret in the suite (POST /internal/holders).
+const testTicketSecret = "ticket-test-secret-0123456789abcdef0123456"
 
 // testSecretKey seals the suite's secrets (32 zero-free bytes, base64).
 const testSecretKey = "dGVzdC1rZXktdGVzdC1rZXktdGVzdC1rZXktMzJieXQ="

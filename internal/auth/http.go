@@ -96,6 +96,15 @@ func (s *Service) Routes(mux *http.ServeMux) {
 		return ok(s.Audience(r.Context(), r.Header.Get("X-Service-Secret"), b))
 	})
 
+	// Who among some employees holds a right (Ticket Support: the service managers of a team, for escalation 2).
+	h("POST /internal/holders", func(w http.ResponseWriter, r *http.Request) (any, int, error) {
+		b, err := body(r)
+		if err != nil {
+			return nil, 0, err
+		}
+		return ok(s.Holders(r.Context(), r.Header.Get("X-Service-Secret"), b))
+	})
+
 	/* Sign-in */
 	h("GET /auth/login-options", func(w http.ResponseWriter, r *http.Request) (any, int, error) {
 		return ok(s.LoginOptions(r.Context(), tenantKey(r)))
