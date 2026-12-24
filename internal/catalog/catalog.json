@@ -1160,6 +1160,45 @@
      ]
     },
     {
+     "id": "pm.projectType",
+     "name": "Jenis Proyek",
+     "description": "Jenis proyek dan template yang ditawarkan untuknya",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "pm.projectStatus",
+     "name": "Status Tugas",
+     "description": "Langkah papan proyek dengan kategori Belum mulai, Dikerjakan, atau Selesai, dan warnanya",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "pm.projectTemplate",
+     "name": "Template Proyek",
+     "description": "Bekal proyek baru: metode kerja (Kanban, Scrum, Bertahap), papan dan batas WIP, label, tahap, dan pekerjaan awal",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
      "id": "pm.building",
      "name": "Gedung & Kantor",
      "description": "Gedung atau kantor perusahaan di sebuah kota, dengan zona waktunya; tempat ruang rapat berada.",
@@ -1985,6 +2024,41 @@
      "actions": [
       "read",
       "export"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "project",
+   "name": "Project Management",
+   "menus": [
+    {
+     "id": "project.work",
+     "name": "Proyek",
+     "description": "Membuka proyek yang diikuti atau terbuka untuk perusahaan; hak Tambah untuk membuat proyek. Yang boleh dilakukan di dalam proyek diatur per anggota",
+     "actions": [
+      "read",
+      "create",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "project.portfolio",
+     "name": "Portofolio Proyek",
+     "description": "Ringkasan semua proyek perusahaan: progres, status, dan risiko. Isi proyek tertutup tidak ikut terbuka",
+     "actions": [
+      "read",
+      "export"
+     ]
+    },
+    {
+     "id": "project.admin",
+     "name": "Pengelolaan Proyek",
+     "description": "Mengambil alih proyek yang ditinggalkan pemiliknya dan mengubah pengaturan modul; alasan wajib diisi dan dicatat",
+     "actions": [
+      "read",
+      "update"
      ]
     }
    ]
@@ -2984,6 +3058,30 @@
      "export",
      "upload"
     ],
+    "pm.projectType": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.projectStatus": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.projectTemplate": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
     "ticket.desk": [
      "read",
      "create",
@@ -2994,6 +3092,20 @@
     "ticket.report": [
      "read",
      "export"
+    ],
+    "project.work": [
+     "read",
+     "create",
+     "export",
+     "upload"
+    ],
+    "project.portfolio": [
+     "read",
+     "export"
+    ],
+    "project.admin": [
+     "read",
+     "update"
     ]
    }
   },
@@ -3267,6 +3379,18 @@
      "read",
      "export"
     ],
+    "pm.projectType": [
+     "read",
+     "export"
+    ],
+    "pm.projectStatus": [
+     "read",
+     "export"
+    ],
+    "pm.projectTemplate": [
+     "read",
+     "export"
+    ],
     "pm.retentionSchedule": [
      "read",
      "export"
@@ -3340,6 +3464,9 @@
      "read",
      "create",
      "update"
+    ],
+    "project.work": [
+     "read"
     ]
    }
   },
@@ -3671,6 +3798,18 @@
      "read",
      "export"
     ],
+    "pm.projectType": [
+     "read",
+     "export"
+    ],
+    "pm.projectStatus": [
+     "read",
+     "export"
+    ],
+    "pm.projectTemplate": [
+     "read",
+     "export"
+    ],
     "pm.retentionSchedule": [
      "read",
      "export"
@@ -3743,6 +3882,9 @@
      "read",
      "create",
      "update"
+    ],
+    "project.work": [
+     "read"
     ]
    }
   },
@@ -3968,6 +4110,15 @@
     "pm.calendarGroup": [
      "read"
     ],
+    "pm.projectType": [
+     "read"
+    ],
+    "pm.projectStatus": [
+     "read"
+    ],
+    "pm.projectTemplate": [
+     "read"
+    ],
     "pm.retentionSchedule": [
      "read"
     ],
@@ -4022,6 +4173,9 @@
      "read",
      "create",
      "update"
+    ],
+    "project.work": [
+     "read"
     ]
    }
   }

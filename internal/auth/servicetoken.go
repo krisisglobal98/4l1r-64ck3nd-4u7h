@@ -98,6 +98,13 @@ var ServiceAccounts = map[string]ServiceAccount{
 		"pm.employee": {"read"}, "pm.orgUnit": {"read"}, "pm.workLocation": {"read"}, "pm.workCalendar": {"read"}, "pm.holiday": {"read"},
 		"pm.numbering": {"read"}, "pm.systemParameter": {"read"}, "notify.send": {"create"}, "em.essLink": {"read"}, "ess.feed": {"create"},
 	}},
+	// project, Project Management (ALIR_PROJECT_SERVICE): reads its masters (kinds, statuses, templates), Karyawan and the
+	// organisation (members of a project), the working days (schedules); sends the module's notifications through the
+	// central Notification module.
+	"project": {Subject: "00000000-0000-7000-8000-000000000e0b", Username: "svc-project", Name: "Project Management", Grants: catalog.Grants{
+		"pm.projectType": {"read"}, "pm.projectStatus": {"read"}, "pm.projectTemplate": {"read"}, "pm.employee": {"read"}, "pm.orgUnit": {"read"},
+		"pm.workCalendar": {"read"}, "pm.holiday": {"read"}, "notify.send": {"create"},
+	}},
 }
 
 // ServiceTokenTTL is how long a service token lasts (the service asks again when it runs out).
