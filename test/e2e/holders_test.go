@@ -46,9 +46,9 @@ func TestHolders(t *testing.T) {
 	user("holder.viewer", "E011", "viewer")
 	ask := map[string]any{"service": "ticketsupport", "tenantId": auth.DefaultTenantID, "menu": "ticket.report", "action": "read",
 		"employees": []string{manager, viewer}}
-	t.Run("KH01 only Ticket Support with its secret", func(t *testing.T) {
+	t.Run("KH01 only the services that may ask, each with its own secret", func(t *testing.T) {
 		for _, c := range []struct{ secret, service string }{{"", "ticketsupport"}, {"salah", "ticketsupport"}, {testKnowledgeSecret, "knowledge"},
-			{testTicketSecret, "knowledge"}} {
+			{testTicketSecret, "knowledge"}, {testTicketSecret, "project"}, {testProjectSecret, "ticketsupport"}} {
 			body := map[string]any{}
 			for k, v := range ask {
 				body[k] = v
@@ -77,6 +77,15 @@ func TestHolders(t *testing.T) {
 			}
 			if r := holders(t, testTicketSecret, body); r.Status != 422 {
 				t.Errorf("%s: %d %s", name, r.Status, trunc(r.Raw))
+			}
+		}
+	})
+	t.Run("KH04 Project Management asks who can work in a project, and who administers", func(t *testing.T) {
+		for menu, want := range map[string]int{"project.work": 2, "project.admin": 1} { // every built-in role works in projects; the Admin alone administers
+			r := holders(t, testProjectSecret, map[string]any{"service": "project", "tenantId": auth.DefaultTenantID, "menu": menu, "action": "read",
+				"employees": []string{manager, viewer}})
+			if r.Status != 200 || len(r.List) != want {
+				t.Errorf("%s: %d %s", menu, r.Status, trunc(r.Raw))
 			}
 		}
 	})
