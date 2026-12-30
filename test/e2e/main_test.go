@@ -150,7 +150,7 @@ func TestMain(m *testing.M) {
 	pm := fakePM()
 	cfg := config.Config{Issuer: "alir-auth", AccessTTL: 15 * time.Minute, CookieSecure: false, CookiePath: "/auth", AdminUsername: "admin", AdminPassword: adminPassword, PMURL: pm.URL, AppBaseURL: "http://alir.test", SSOCookiePath: "/oauth2",
 		ServiceSecrets: map[string]string{"em": testServiceSecret, "knowledge": testKnowledgeSecret, "ticketsupport": testTicketSecret,
-			"project": testProjectSecret}}
+			"project": testProjectSecret, "attendance": testAttendanceSecret}}
 	svc = &auth.Service{DB: db, Keys: keys, Cfg: cfg, Codes: codeprefix.Postgres{DB: db}, Now: now,
 		Org: &auth.Org{PMURL: pm.URL, Keys: keys, Issuer: cfg.Issuer, Client: pm.Client()}}
 	if _, err := svc.Bootstrap(ctx); err != nil {
@@ -182,6 +182,9 @@ const testTicketSecret = "ticket-test-secret-0123456789abcdef0123456"
 
 // testProjectSecret is Project Management's secret in the suite.
 const testProjectSecret = "project-test-secret-0123456789abcdef012345"
+
+// testAttendanceSecret is Absensi's secret in the suite.
+const testAttendanceSecret = "attendance-test-secret-0123456789abcdef012"
 
 // testSecretKey seals the suite's secrets (32 zero-free bytes, base64).
 const testSecretKey = "dGVzdC1rZXktdGVzdC1rZXktdGVzdC1rZXktMzJieXQ="

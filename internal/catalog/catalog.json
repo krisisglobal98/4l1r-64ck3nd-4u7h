@@ -739,7 +739,46 @@
     {
      "id": "pm.workShift",
      "name": "Shift Kerja",
-     "description": "Jam kerja per shift untuk kehadiran dan lembur.",
+     "description": "Jam kerja per shift, istirahat, toleransi, dan batas absen yang sah.",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "pm.workPattern",
+     "name": "Pola Jadwal",
+     "description": "Siklus hari kerja dan libur, per minggu atau rotasi shift dengan panjang bebas",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "pm.attendanceCode",
+     "name": "Kode Kehadiran",
+     "description": "Arti satu hari di rekap: dihitung hari kerja, dibayar, atau memotong upah",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "pm.leaveType",
+     "name": "Jenis Cuti dan Izin",
+     "description": "Kuota, syarat, dokumen, dan persetujuan setiap jenis cuti dan izin",
      "actions": [
       "read",
       "create",
@@ -1717,6 +1756,26 @@
       "read",
       "create"
      ]
+    },
+    {
+     "id": "ess.attendance",
+     "name": "Kehadiran Saya",
+     "description": "Melihat jadwal dan kehadiran sendiri, mengajukan koreksi dan tukar shift, menyetujui atau menolak perintah lembur",
+     "actions": [
+      "read",
+      "create",
+      "update"
+     ]
+    },
+    {
+     "id": "ess.leave",
+     "name": "Cuti & Izin Saya",
+     "description": "Melihat saldo sendiri, mengajukan dan membatalkan cuti atau izin",
+     "actions": [
+      "read",
+      "create",
+      "update"
+     ]
     }
    ]
   },
@@ -2060,6 +2119,111 @@
       "read",
       "update"
      ]
+    }
+   ]
+  },
+  {
+   "id": "attendance",
+   "name": "Absensi",
+   "menus": [
+    {
+     "id": "attendance.daily",
+     "name": "Kehadiran Harian",
+     "description": "Hasil harian karyawan unit dalam cakupan organisasi akun; mengunggah absen dan mencatat koreksi",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "attendance.schedule",
+     "name": "Jadwal Kerja",
+     "description": "Menugaskan pola jadwal ke unit atau karyawan, mengganti jadwal per tanggal, dan menetapkan hari kerja pengganti",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "attendance.team",
+     "name": "Kehadiran Tim",
+     "description": "Atasan: kehadiran dan cuti bawahannya, menyetujui pengajuan, membuat perintah lembur dan usulan jadwal",
+     "actions": [
+      "read",
+      "create",
+      "approve",
+      "reject"
+     ]
+    },
+    {
+     "id": "attendance.leave",
+     "name": "Cuti & Izin",
+     "description": "HR: saldo dan mutasinya, saldo awal, mencatat dan membatalkan cuti, menyetujui di tingkat HR",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "approve",
+      "reject",
+      "export",
+      "upload"
+     ]
+    },
+    {
+     "id": "attendance.overtime",
+     "name": "Lembur",
+     "description": "HR: semua perintah lembur, realisasi, dan jam berbobot",
+     "actions": [
+      "read",
+      "update",
+      "approve",
+      "reject",
+      "export"
+     ]
+    },
+    {
+     "id": "attendance.period",
+     "name": "Tutup Periode",
+     "description": "Memeriksa, mengunci, dan membuka kembali periode rekap; menetapkan mangkir",
+     "actions": [
+      "read",
+      "update",
+      "export"
+     ]
+    },
+    {
+     "id": "attendance.report",
+     "name": "Laporan Absensi",
+     "description": "Rekap kehadiran, keterlambatan, lembur, dan saldo cuti",
+     "actions": [
+      "read",
+      "export"
+     ]
+    },
+    {
+     "id": "attendance.device",
+     "name": "Mesin Absensi",
+     "description": "Status tarikan mesin, nomor yang belum dikenal, dan jam mesin; tanpa rekap karyawan",
+     "actions": [
+      "read",
+      "update"
+     ]
+    },
+    {
+     "id": "attendance.medical",
+     "name": "Lampiran Medis",
+     "description": "Membuka surat dokter dan dokumen medis lain; setiap pembukaan dicatat. Tidak termasuk akses penuh Admin.",
+     "actions": [
+      "read"
+     ],
+     "explicit": true
     }
    ]
   }
@@ -2420,6 +2584,30 @@
      "upload"
     ],
     "pm.workShift": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.workPattern": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.attendanceCode": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.leaveType": [
      "read",
      "create",
      "update",
@@ -2988,6 +3176,16 @@
      "read",
      "create"
     ],
+    "ess.attendance": [
+     "read",
+     "create",
+     "update"
+    ],
+    "ess.leave": [
+     "read",
+     "create",
+     "update"
+    ],
     "em.service": [
      "read",
      "update",
@@ -3104,6 +3302,56 @@
      "export"
     ],
     "project.admin": [
+     "read",
+     "update"
+    ],
+    "attendance.daily": [
+     "read",
+     "create",
+     "update",
+     "export",
+     "upload"
+    ],
+    "attendance.schedule": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "attendance.team": [
+     "read",
+     "create",
+     "approve",
+     "reject"
+    ],
+    "attendance.leave": [
+     "read",
+     "create",
+     "update",
+     "approve",
+     "reject",
+     "export",
+     "upload"
+    ],
+    "attendance.overtime": [
+     "read",
+     "update",
+     "approve",
+     "reject",
+     "export"
+    ],
+    "attendance.period": [
+     "read",
+     "update",
+     "export"
+    ],
+    "attendance.report": [
+     "read",
+     "export"
+    ],
+    "attendance.device": [
      "read",
      "update"
     ]
@@ -3265,6 +3513,18 @@
      "export"
     ],
     "pm.workShift": [
+     "read",
+     "export"
+    ],
+    "pm.workPattern": [
+     "read",
+     "export"
+    ],
+    "pm.attendanceCode": [
+     "read",
+     "export"
+    ],
+    "pm.leaveType": [
      "read",
      "export"
     ],
@@ -3465,6 +3725,16 @@
      "create",
      "update"
     ],
+    "ess.attendance": [
+     "read",
+     "create",
+     "update"
+    ],
+    "ess.leave": [
+     "read",
+     "create",
+     "update"
+    ],
     "project.work": [
      "read"
     ]
@@ -3621,6 +3891,18 @@
      "export"
     ],
     "pm.workShift": [
+     "read",
+     "export"
+    ],
+    "pm.workPattern": [
+     "read",
+     "export"
+    ],
+    "pm.attendanceCode": [
+     "read",
+     "export"
+    ],
+    "pm.leaveType": [
      "read",
      "export"
     ],
@@ -3883,6 +4165,16 @@
      "create",
      "update"
     ],
+    "ess.attendance": [
+     "read",
+     "create",
+     "update"
+    ],
+    "ess.leave": [
+     "read",
+     "create",
+     "update"
+    ],
     "project.work": [
      "read"
     ]
@@ -4003,6 +4295,15 @@
      "read"
     ],
     "pm.workShift": [
+     "read"
+    ],
+    "pm.workPattern": [
+     "read"
+    ],
+    "pm.attendanceCode": [
+     "read"
+    ],
+    "pm.leaveType": [
      "read"
     ],
     "pm.bank": [
@@ -4170,6 +4471,16 @@
      "create"
     ],
     "ess.service": [
+     "read",
+     "create",
+     "update"
+    ],
+    "ess.attendance": [
+     "read",
+     "create",
+     "update"
+    ],
+    "ess.leave": [
      "read",
      "create",
      "update"
