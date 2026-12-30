@@ -106,12 +106,12 @@ var ServiceAccounts = map[string]ServiceAccount{
 		"pm.projectType": {"read"}, "pm.projectStatus": {"read"}, "pm.projectTemplate": {"read"}, "pm.employee": {"read"}, "pm.orgUnit": {"read"},
 		"pm.workCalendar": {"read"}, "pm.holiday": {"read"}, "notify.send": {"create"}, "ticket.work": {"create"},
 	}},
-	// attendance, Absensi (ALIR_ATTENDANCE_SERVICE): reads its masters (shifts, patterns, codes, leave types), Karyawan, units,
-	// work locations (their time zone) and working days; reads placement and supervisors in Employee Management (em.essLink),
+	// attendance, Absensi (ALIR_ATTENDANCE_SERVICE): reads its masters (shifts, patterns, codes, leave types, overtime rules), Karyawan,
+	// units, work locations (their time zone) and working days; reads placement and supervisors in Employee Management (em.essLink),
 	// sends the status of requests to Pengajuan Saya in ESS (ess.feed) and notifications through the Notification module.
 	"attendance": {Subject: "00000000-0000-7000-8000-000000000e0c", Username: "svc-attendance", Name: "Absensi", Grants: catalog.Grants{
-		"pm.workShift": {"read"}, "pm.workPattern": {"read"}, "pm.attendanceCode": {"read"}, "pm.leaveType": {"read"}, "pm.employee": {"read"},
-		"pm.orgUnit": {"read"}, "pm.workLocation": {"read"}, "pm.workCalendar": {"read"}, "pm.holiday": {"read"}, "em.essLink": {"read"},
+		"pm.workShift": {"read"}, "pm.workPattern": {"read"}, "pm.attendanceCode": {"read"}, "pm.leaveType": {"read"}, "pm.overtimeRule": {"read"},
+		"pm.employee": {"read"}, "pm.orgUnit": {"read"}, "pm.workLocation": {"read"}, "pm.workCalendar": {"read"}, "pm.holiday": {"read"}, "em.essLink": {"read"},
 		"ess.feed": {"create"}, "notify.send": {"create"},
 	}},
 }

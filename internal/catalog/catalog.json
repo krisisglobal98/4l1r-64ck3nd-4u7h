@@ -789,6 +789,19 @@
      ]
     },
     {
+     "id": "pm.overtimeRule",
+     "name": "Aturan Lembur",
+     "description": "Pengali jam lembur per jenis hari, pembulatan, batas jam, dan jabatan tanpa upah lembur",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
      "id": "pm.bank",
      "name": "Bank",
      "description": "Bank untuk gaji, klaim, serta pembayaran customer dan vendor (kliring dan SWIFT).",
@@ -2179,13 +2192,15 @@
     {
      "id": "attendance.overtime",
      "name": "Lembur",
-     "description": "HR: semua perintah lembur, realisasi, dan jam berbobot",
+     "description": "HR: semua perintah lembur, realisasi, dan jam berbobot; membuat dan mengunggah perintah, menyetujui jam di atas rencana",
      "actions": [
       "read",
+      "create",
       "update",
       "approve",
       "reject",
-      "export"
+      "export",
+      "upload"
      ]
     },
     {
@@ -2608,6 +2623,14 @@
      "upload"
     ],
     "pm.leaveType": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
+    "pm.overtimeRule": [
      "read",
      "create",
      "update",
@@ -3337,10 +3360,12 @@
     ],
     "attendance.overtime": [
      "read",
+     "create",
      "update",
      "approve",
      "reject",
-     "export"
+     "export",
+     "upload"
     ],
     "attendance.period": [
      "read",
@@ -3525,6 +3550,10 @@
      "export"
     ],
     "pm.leaveType": [
+     "read",
+     "export"
+    ],
+    "pm.overtimeRule": [
      "read",
      "export"
     ],
@@ -3903,6 +3932,10 @@
      "export"
     ],
     "pm.leaveType": [
+     "read",
+     "export"
+    ],
+    "pm.overtimeRule": [
      "read",
      "export"
     ],
@@ -4304,6 +4337,9 @@
      "read"
     ],
     "pm.leaveType": [
+     "read"
+    ],
+    "pm.overtimeRule": [
      "read"
     ],
     "pm.bank": [
