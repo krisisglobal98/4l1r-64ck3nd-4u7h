@@ -89,4 +89,11 @@ func TestHolders(t *testing.T) {
 			}
 		}
 	})
+	t.Run("KH05 Absensi asks who closes periods, to tell them of employees who stay away", func(t *testing.T) {
+		r := holders(t, testAttendanceSecret, map[string]any{"service": "attendance", "tenantId": auth.DefaultTenantID, "menu": "attendance.period", "action": "update",
+			"employees": []string{manager, viewer}})
+		if r.Status != 200 || len(r.List) != 1 || r.List[0]["employeeId"] != manager {
+			t.Fatalf("%d %s", r.Status, trunc(r.Raw))
+		}
+	})
 }

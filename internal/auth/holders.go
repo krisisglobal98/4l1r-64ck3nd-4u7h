@@ -13,8 +13,9 @@ import (
 
 // HolderReaders are the services that may ask who holds a right in a company (POST /internal/holders): Ticket
 // Support, to escalate a late ticket to the service managers of its team (holders of ticket.report); Project
-// Management, to know which Karyawan have an account that can work in a project (holders of project.work, P5).
-var HolderReaders = map[string]bool{"ticketsupport": true, "project": true}
+// Management, to know which Karyawan have an account that can work in a project (holders of project.work, P5);
+// Absensi, to tell HR of employees who stay away (holders of attendance.period).
+var HolderReaders = map[string]bool{"ticketsupport": true, "project": true, "attendance": true}
 
 // MaxHolderEmployees is how many employees one call may name.
 const MaxHolderEmployees = 500
