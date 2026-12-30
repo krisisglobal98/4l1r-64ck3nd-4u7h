@@ -63,7 +63,7 @@ func TestProjectMenus(t *testing.T) {
 				t.Errorf("%s: %v", menu, g[menu])
 			}
 		}
-		if len(g) != 8 || fmt.Sprint(g["notify.send"]) != "[create]" {
+		if len(g) != 9 || fmt.Sprint(g["notify.send"]) != "[create]" || fmt.Sprint(g["ticket.work"]) != "[create]" {
 			t.Errorf("grants %v", g)
 		}
 	})
