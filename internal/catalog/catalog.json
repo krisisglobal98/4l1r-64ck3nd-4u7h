@@ -802,6 +802,19 @@
      ]
     },
     {
+     "id": "pm.attendanceLocation",
+     "name": "Lokasi Absen",
+     "description": "Titik dan radius tempat absen dari ponsel, per lokasi kerja",
+     "actions": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export",
+      "upload"
+     ]
+    },
+    {
      "id": "pm.bank",
      "name": "Bank",
      "description": "Bank untuk gaji, klaim, serta pembayaran customer dan vendor (kliring dan SWIFT).",
@@ -2638,6 +2651,14 @@
      "export",
      "upload"
     ],
+    "pm.attendanceLocation": [
+     "read",
+     "create",
+     "update",
+     "delete",
+     "export",
+     "upload"
+    ],
     "pm.bank": [
      "read",
      "create",
@@ -3557,6 +3578,10 @@
      "read",
      "export"
     ],
+    "pm.attendanceLocation": [
+     "read",
+     "export"
+    ],
     "pm.bank": [
      "read",
      "export"
@@ -3936,6 +3961,10 @@
      "export"
     ],
     "pm.overtimeRule": [
+     "read",
+     "export"
+    ],
+    "pm.attendanceLocation": [
      "read",
      "export"
     ],
@@ -4340,6 +4369,9 @@
      "read"
     ],
     "pm.overtimeRule": [
+     "read"
+    ],
+    "pm.attendanceLocation": [
      "read"
     ],
     "pm.bank": [

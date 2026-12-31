@@ -24,7 +24,7 @@ func TestAttendanceMenus(t *testing.T) {
 				explicit[menu["id"].(string)] = menu["explicit"] == true
 			}
 		}
-		for id, module := range map[string]string{"pm.workPattern": "portal-master", "pm.attendanceCode": "portal-master", "pm.leaveType": "portal-master", "pm.overtimeRule": "portal-master",
+		for id, module := range map[string]string{"pm.workPattern": "portal-master", "pm.attendanceCode": "portal-master", "pm.leaveType": "portal-master", "pm.overtimeRule": "portal-master", "pm.attendanceLocation": "portal-master",
 			"ess.attendance": "employee-self-service", "ess.leave": "employee-self-service", "attendance.daily": "attendance", "attendance.schedule": "attendance",
 			"attendance.team": "attendance", "attendance.leave": "attendance", "attendance.overtime": "attendance", "attendance.period": "attendance",
 			"attendance.report": "attendance", "attendance.device": "attendance", "attendance.medical": "attendance"} {
@@ -41,8 +41,8 @@ func TestAttendanceMenus(t *testing.T) {
 		for role, masters := range map[string]string{"analyst": "[read export]", "publisher": "[read export]", "viewer": "[read]"} {
 			u, _ := newUser(t, a, role)
 			g := must(t, newClient().login(t, u, "Tetap2026x"), 200).Obj["access"].(map[string]any)["grants"].(map[string]any)
-			if fmt.Sprint(g["ess.attendance"]) != "[read create update]" || fmt.Sprint(g["ess.leave"]) != "[read create update]" || fmt.Sprint(g["pm.leaveType"]) != masters || fmt.Sprint(g["pm.overtimeRule"]) != masters {
-				t.Errorf("%s: own %v %v, leave types %v, overtime rules %v", role, g["ess.attendance"], g["ess.leave"], g["pm.leaveType"], g["pm.overtimeRule"])
+			if fmt.Sprint(g["ess.attendance"]) != "[read create update]" || fmt.Sprint(g["ess.leave"]) != "[read create update]" || fmt.Sprint(g["pm.leaveType"]) != masters || fmt.Sprint(g["pm.overtimeRule"]) != masters || fmt.Sprint(g["pm.attendanceLocation"]) != masters {
+				t.Errorf("%s: own %v %v, leave types %v, overtime rules %v, attendance locations %v", role, g["ess.attendance"], g["ess.leave"], g["pm.leaveType"], g["pm.overtimeRule"], g["pm.attendanceLocation"])
 			}
 			for _, menu := range []string{"daily", "schedule", "team", "leave", "overtime", "period", "report", "device", "medical"} {
 				if g["attendance."+menu] != nil {
@@ -83,14 +83,14 @@ func TestAttendanceMenus(t *testing.T) {
 		if cl["sub"] != "00000000-0000-7000-8000-000000000e0c" || cl["username"] != "svc-attendance" || cl["tid"] != auth.DefaultTenantID || cl["full"] != nil {
 			t.Errorf("claims %v", cl)
 		}
-		for menu, acts := range map[string]string{"pm.workShift": "[read]", "pm.workPattern": "[read]", "pm.attendanceCode": "[read]", "pm.leaveType": "[read]", "pm.overtimeRule": "[read]",
+		for menu, acts := range map[string]string{"pm.workShift": "[read]", "pm.workPattern": "[read]", "pm.attendanceCode": "[read]", "pm.leaveType": "[read]", "pm.overtimeRule": "[read]", "pm.attendanceLocation": "[read]",
 			"pm.employee": "[read]", "pm.orgUnit": "[read]", "pm.workLocation": "[read]", "pm.workCalendar": "[read]", "pm.holiday": "[read]",
 			"em.essLink": "[read]", "ess.feed": "[create]", "notify.send": "[create]"} {
 			if fmt.Sprint(g[menu]) != acts {
 				t.Errorf("%s: %v", menu, g[menu])
 			}
 		}
-		if len(g) != 13 {
+		if len(g) != 14 {
 			t.Errorf("grants %v", g)
 		}
 	})
